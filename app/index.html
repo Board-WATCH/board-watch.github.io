@@ -187,6 +187,11 @@ function grp(c,v){v=String(v).trim().toUpperCase();if(c==='dhc'){var m=v.match(/
 var GN={S:'the supplementary list',P:'the production board',R:'the regular list',A:'the A list',R_:'the R list'};
 function gname(c,g){if(c==='bhc')return GN[g];return g?('the '+g+' list'):'another list'}
 
+// where a list has got to in its ordinary run: items called again from earlier (kept back, recalled) don't move it back,
+// and a big jump ahead only counts once the board carries on from there (as the tracker does)
+function regPos(seq,g){var reg=null,pend=null;seq.forEach(function(x){var q=grp('bhc',x[1]);if(!q||q.g!==g)return;var n=q.n;
+  if(pend!=null){if(n>pend)reg=pend;pend=null}
+  if(reg==null||(n>reg&&n<=reg+15))reg=n;else if(n>reg)pend=n});return reg}
 function viewBHC(w,d,box){
   var ct=d&&d.courts&&d.courts[w.court];
   if(!d||d.date!==ist().date||!ct){box.appendChild(el('div','muted',d&&d.date===ist().date?'This court room is not on today\u2019s board record yet.':'No board record for today yet. It starts when the court\u2019s board is up.'));return 'wait'}
@@ -200,10 +205,12 @@ function viewBHC(w,d,box){
     var t;
     if(cur&&me&&cur.n===me.n){t='Your item '+me.s+' is on now.';cls='on'}
     else if(called.length){t='Your item '+me.s+' was on at '+called.map(function(x){return x[0]}).join(', ')+'.';cls='done'}
-    else if(cur&&me&&cur.g===me.g){var gap=me.n-cur.n;if(gap>0){t='Your item '+me.s+': '+gap+' to go on '+gname('bhc',me.g)+'.';if(gap<=5)cls='close'}else{t='Your item '+me.s+': the board has moved past it without showing it. Check in court.';cls='close'}}
-    else{var mine=seq.filter(function(x){var g=grp('bhc',x[1]);return g&&g.g===me.g}),ml=mine[mine.length-1];
+    else if(cur&&me&&cur.g===me.g){var rp=regPos(seq,me.g),pos=rp!=null&&rp>cur.n?rp:cur.n,gap=me.n-pos;
+      var pre=pos!==cur.n?'Item '+cur.n+' is an earlier item called again (kept back or recalled); the list itself has reached '+pos+'. ':'';
+      if(gap>0){t=pre+'Your item '+me.s+': '+gap+' to go on '+gname('bhc',me.g)+'.';if(gap<=5)cls='close'}else{t=pre+'Your item '+me.s+': the board has moved past it without showing it. Check in court.';cls='close'}}
+    else{var rp2=regPos(seq,me.g),mine=seq.filter(function(x){var g=grp('bhc',x[1]);return g&&g.g===me.g&&g.n===rp2}),ml=mine[mine.length-1];
       t='Your item '+me.s+' is on '+gname('bhc',me.g)+'; the court is on '+gname('bhc',cur?cur.g:'R')+' now.';
-      if(ml){var g2=me.n-grp('bhc',ml[1]).n;t+=' It reached item '+ml[1]+' of your list at '+ml[0]+(g2>0?' ('+g2+' before yours).':'.')}}
+      if(ml){var g2=me.n-rp2;t+=' Your list had reached item '+rp2+' at '+ml[0]+(g2>0?' ('+g2+' before yours).':'.')}}
     box.appendChild(el('div','mine',t))}
   (ct.kb||[]).length&&box.appendChild(el('div','muted','Kept back: '+ct.kb.join(', ')));
   (ct.msgs||[]).slice(-2).forEach(function(m){box.appendChild(el('div','msg',m[0]+' \u00b7 '+m[1]))});
