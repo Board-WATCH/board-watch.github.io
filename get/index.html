@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Get BoardWatch · install once, it starts by itself</title>
-<meta name="description" content="Install BoardWatch once on your phone or laptop. It then starts by itself on the Bombay HC, Delhi HC and Supreme Court display boards.">
+<title>Get BoardWatch · add it to your home screen</title>
+<meta name="description" content="Add BoardWatch to your phone's home screen: your matters, where each court has reached, and alerts. Nothing to download.">
 <meta property="og:title" content="Get BoardWatch">
-<meta property="og:description" content="Install once. BoardWatch then starts by itself on the court display board.">
+<meta property="og:description" content="Add BoardWatch to your home screen. Nothing to download.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://board-watch.github.io/icon-512.png">
 <link rel="icon" href="../boardwatch-icon.svg" type="image/svg+xml">
@@ -61,7 +61,7 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 <body><div class="wrap">
 <a href="../"><img src="../boardwatch-icon.svg" width="40" height="40" alt="BoardWatch home"></a>
 <h1>Get BoardWatch</h1>
-<p class="lede">Install it once. After that, BoardWatch opens by itself whenever you open a court's display board. No bookmark to tap.</p>
+<p class="lede">Put BoardWatch on your home screen. Nothing to download from an app store: it opens like an app, shows where each court has reached, and alerts you when your matter is close.</p>
 
 <div class="tabs" role="tablist">
   <button role="tab" data-t="android">Android</button>
@@ -72,102 +72,72 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 <!-- ANDROID -->
 <section class="card" data-p="android" hidden>
   <h2>Android</h2>
-  <p class="sub">Uses the free Firefox browser. About 1 minute. The buttons below open Firefox for you.</p>
-  <ol class="steps" data-when="amo-live">
-    <li><b>Add BoardWatch to Firefox.</b> This opens Firefox (or installs it from the Play Store first).
-      <a class="go" data-k="amo" href="#">Add BoardWatch</a>
-      <p class="note">Tap <kbd>Add to Firefox</kbd>, then <kbd>Add</kbd>.</p></li>
-    <li><b>Open your court's board in Firefox.</b> BoardWatch starts by itself.
-      <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a></div></li>
+  <p class="sub">Uses Chrome, which your phone already has. Under a minute.</p>
+  <ol class="steps">
+    <li><b>Add BoardWatch to your home screen.</b>
+      <a class="go" id="add-android" href="#">Add to home screen</a>
+      <p class="note" id="add-android-note">Chrome opens BoardWatch: tap <kbd>Add to home screen</kbd> there, then <kbd>Install</kbd>.</p></li>
+    <li><b>Open BoardWatch from your home screen</b>, add your matters and tap <kbd>Alert me</kbd>.</li>
   </ol>
-  <ol class="steps" data-when="amo-pending">
-    <li><b>Add Violentmonkey to Firefox</b> (a free helper that runs BoardWatch). This opens Firefox, or installs it first.
-      <a class="go" data-k="vm" href="#">Add Violentmonkey</a>
-      <p class="note">Tap <kbd>Add to Firefox</kbd>, then <kbd>Add</kbd>.</p></li>
-    <li><b>Install BoardWatch</b> in Firefox:
-      <a class="go" data-k="us-ff" href="#">Install BoardWatch</a>
-      <p class="note">Violentmonkey shows the script: tap <kbd>Install</kbd>.</p></li>
-    <li><b>Open your court's board in Firefox.</b> BoardWatch starts by itself.
-      <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a></div></li>
-  </ol>
-  <p class="note">Tip: in Firefox, open the board, tap <kbd>⋮</kbd> and <kbd>Add to Home screen</kbd> for a one-tap icon.</p>
 </section>
 
 <!-- IPHONE -->
 <section class="card" data-p="iphone" hidden>
   <h2>iPhone</h2>
-  <p class="sub">Uses Safari and the free Userscripts app. About 2 minutes, once.</p>
-  <div class="soon">Opened from WhatsApp? Tap <kbd>•••</kbd> or the compass icon and choose <b>Open in Safari</b> first.</div>
+  <p class="sub">Uses Safari. Under a minute.</p>
+  <div class="soon" id="ios-inapp" hidden>Opened from WhatsApp? Tap <kbd>•••</kbd> or the compass icon and choose <b>Open in Safari</b> first.</div>
   <ol class="steps">
-    <li><b>Get the free Userscripts app</b> and open it once.
-      <a class="go alt" href="https://apps.apple.com/app/userscripts/id1463298887" rel="noopener">Get Userscripts (App Store)</a></li>
-    <li><b>Turn it on in Safari.</b> Come back to this page in Safari, tap <kbd>aA</kbd> (or <kbd>•••</kbd> on newer iPhones) next to the address, then <kbd>Manage Extensions</kbd>, switch on <b>Userscripts</b> and tap <kbd>Done</kbd>.
+    <li><b>Open BoardWatch in Safari.</b>
+      <a class="go" href="../app/">Open BoardWatch</a></li>
+    <li><b>Tap Share</b> <kbd>⬆︎</kbd> at the bottom (on newer iPhones tap <kbd>•••</kbd> first), scroll down and tap <kbd>Add to Home Screen</kbd>, then <kbd>Add</kbd>.
       <div class="ill" aria-hidden="true"><div class="lab">ILLUSTRATION</div>
-        <div class="menu"><div class="it"><b>Manage Extensions</b></div><div class="it hl"><span>Userscripts</span><span class="tog"></span></div></div></div></li>
-    <li><b>Install BoardWatch.</b>
-      <a class="go" data-k="us" href="../boardwatch.user.js">Install BoardWatch</a>
-      <p class="note">A page of code opens. Tap <kbd>aA</kbd> (or <kbd>•••</kbd>), then <kbd>Userscripts</kbd>, then <kbd>Install</kbd>. If Safari asks, tap <kbd>Always Allow</kbd> and <kbd>Always Allow on Every Website</kbd>. (Userscripts only runs scripts you install.)</p>
-      <div class="ill" aria-hidden="true"><div class="lab">ILLUSTRATION</div>
-        <div class="menu"><div class="it"><b>Userscripts</b></div><div class="it"><span>BoardWatch<br><small style="color:#888">board-watch.github.io</small></span><span class="ib">Install</span></div></div>
-        <div class="bar"><b>aA</b> board-watch.github.io</div></div></li>
-    <li><b>Open your court's board in Safari.</b> BoardWatch starts by itself.
-      <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a></div>
-      <p class="note">Tip: on the board, tap Share and <kbd>Add to Home Screen</kbd> for a one-tap icon.</p></li>
+        <div class="menu"><div class="it"><span>Copy</span></div><div class="it"><span>Add to Reading List</span></div><div class="it hl"><b>Add to Home Screen</b><span>⊞</span></div></div></div></li>
+    <li><b>Open BoardWatch from your home screen</b>, add your matters and tap <kbd>Alert me</kbd>. (iPhone alerts only work from the home-screen icon.)</li>
   </ol>
 </section>
 
 <!-- LAPTOP -->
 <section class="card" data-p="laptop" hidden>
   <h2>Laptop</h2>
-  <p class="sub">Firefox: about 1 minute. Edge or Chrome: use the bookmark (below).</p>
+  <p class="sub">The BoardWatch bookmark, in any browser.</p>
   <ol class="steps">
-    <li><b>Add the free Violentmonkey helper</b> to Firefox.
-      <a class="go alt" href="https://addons.mozilla.org/firefox/addon/violentmonkey/" rel="noopener">Add Violentmonkey</a></li>
-    <li><b>Install BoardWatch:</b>
-      <a class="go" href="https://board-watch.github.io/boardwatch.user.js">Install BoardWatch</a>
-      <p class="note">Violentmonkey shows the script: click <kbd>Install</kbd>.</p></li>
-    <li><b>Open your court's board.</b> BoardWatch starts by itself.
+    <li><b>Show your bookmarks bar</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>, or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on a Mac).</li>
+    <li><b>Drag the BoardWatch button</b> from the <a href="../">home page</a> onto the bar.</li>
+    <li><b>Open your court's board and click BoardWatch.</b>
       <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a></div></li>
   </ol>
-  <p class="note"><b>Edge or Chrome:</b> open the <a href="../">home page</a> and drag the <b>BoardWatch</b> button to your bookmarks bar, then click it on the court board.</p>
+  <p class="note">You can also use the <a href="../app/">BoardWatch app</a> in your browser.</p>
 </section>
 
 <details>
-  <summary>Prefer the bookmark?</summary>
-  <p>The bookmark still works everywhere and always runs the newest version. Set it up from the <a href="../bhc/">Bombay HC</a>, <a href="../dhc/">Delhi HC</a> or <a href="../sc/">Supreme Court</a> page. You tap it each time you open the board.</p>
-</details>
-<details>
-  <summary>How updates reach you</summary>
-  <p>BoardWatch fetches the newest tracker by itself (checked every 10 minutes), so there is nothing to update.</p>
+  <summary>Want the live court board itself on your phone?</summary>
+  <p>The app can be a few minutes behind the board. For the live board, use the BoardWatch bookmark: set it up once from the <a href="../bhc/">Bombay HC</a>, <a href="../dhc/">Delhi HC</a> or <a href="../sc/">Supreme Court</a> page (steps for Android and iPhone are there), then tap it on the court's board.</p>
 </details>
 
 <footer>© 2026 Adv. Virendrasinh V. Tapkir. Not an official tool of any court. Always confirm the position in court.</footer>
 </div>
 <script>
 (function () {
-  // Flip these once the store listings are approved.
-  var AMO_LIVE = false, AMO = 'https://addons.mozilla.org/firefox/addon/boardwatch/';
-  var EDGE_LIVE = false, EDGE = '';
   var BOARDS = { bhc: 'https://bombayhighcourt.gov.in/bhc/displayboard', dhc: 'https://delhihighcourt.nic.in/app/physical-display-board', sc: 'https://cdb.sci.gov.in/' };
-  var VM = 'https://addons.mozilla.org/firefox/addon/violentmonkey/';
-  var US = 'https://board-watch.github.io/boardwatch.user.js';
+  var APP = 'https://board-watch.github.io/app/';
   var ua = navigator.userAgent;
   var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isFirefox = /Firefox|FxiOS/i.test(ua);
-  var PLAY = 'https://play.google.com/store/apps/details?id=org.mozilla.firefox';
-  // On Android outside Firefox, open the link in Firefox (or the Play Store if Firefox isn't installed).
-  function inFirefox(u) {
-    if (!isAndroid || isFirefox) return u;
-    return 'intent://' + u.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
-  }
-  var links = { amo: inFirefox(AMO), vm: inFirefox(VM), 'us-ff': inFirefox(US), us: US, edge: EDGE, 'amo-desk': AMO };
-  document.querySelectorAll('[data-k]').forEach(function (a) { if (links[a.dataset.k]) a.href = links[a.dataset.k]; });
-  document.querySelectorAll('[data-board]').forEach(function (a) {
-    var u = BOARDS[a.dataset.board];
-    a.href = a.closest('[data-p=android]') ? inFirefox(u) : u;
+  var inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|wv\)/i.test(ua) || (isIOS && !/Safari\//.test(ua));
+  document.querySelectorAll('[data-board]').forEach(function (a) { a.href = BOARDS[a.dataset.board]; });
+  if (isIOS && inApp) document.getElementById('ios-inapp').hidden = false;
+  // Android: install right here when Chrome offers it; otherwise open the app page in Chrome, which has the same button.
+  var add = document.getElementById('add-android'), note = document.getElementById('add-android-note'), deferred = null;
+  add.href = isAndroid && !/Chrome\//.test(ua) || inApp ? 'intent://board-watch.github.io/app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(APP) + ';end' : APP;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    note.textContent = 'Then tap Install.';
   });
-  var state = { 'amo-live': AMO_LIVE, 'amo-pending': !AMO_LIVE, 'edge-live': EDGE_LIVE };
-  document.querySelectorAll('[data-when]').forEach(function (e) { e.hidden = !state[e.dataset.when]; });
+  add.addEventListener('click', function (e) {
+    if (!deferred) return;
+    e.preventDefault();
+    deferred.prompt();
+    deferred.userChoice.then(function (c) { deferred = null; if (c && c.outcome === 'accepted') note.textContent = 'Done. Open BoardWatch from your home screen.'; });
+  });
   var tabs = document.querySelectorAll('.tabs button');
   function show(t) {
     tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t); });
