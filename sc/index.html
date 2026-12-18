@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardWatch · Supreme Court · install</title>
+<meta property="og:title" content="BoardWatch · Supreme Court · install">
+<meta property="og:description" content="Track your matters on the Supreme Court of India display board and get alerted as your item gets close.">
+<meta property="og:type" content="website">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f3ef;color:#1c1c1a;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 60px}
+  h1{font-size:28px;letter-spacing:-.015em;margin:0 0 6px}
+  .lede{font-size:16px;color:#4a4945;margin:0 0 26px}
+  .by{font-size:14px;color:#6b6a65;margin:0 0 12px}
+  .lic{font-size:12.5px;color:#4a4945;background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 14px;margin:16px 0}
+  .card{background:#fff;border:1px solid #e3e0d8;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px}
+  ol,ul{margin:0;padding-left:20px}
+  li{margin:6px 0}
+  .bm{display:inline-block;background:#1c1c1a;color:#fff;text-decoration:none;font-weight:650;font-size:15px;padding:11px 18px;border-radius:10px;cursor:grab}
+  .bm:active{cursor:grabbing}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+  .hint{font-size:13px;color:#6b6a65}
+  button{font:inherit;font-size:14px;border:1px solid #cfccc4;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f3f1ec;border-radius:5px;padding:1px 5px}
+  pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f3f1ec;border-radius:8px;padding:10px 12px;margin:8px 0;white-space:pre-wrap}
+  .small{font-size:13px;color:#6b6a65}
+  #ok{font-size:13px;color:#2d6a3e;margin-left:6px}
+  button.ghost{background:transparent;color:inherit;border:1px solid #cfccc4}
+</style>
+<style id="phone-css">
+  details.ph{border:1px solid #e3e0d8;border-radius:10px;padding:0 14px;margin:8px 0;background:#fbfaf7}
+  details.ph[open]{padding-bottom:6px}
+  details.ph summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:16px}
+  ol.steps{padding-left:22px;margin:4px 0}
+  ol.steps li{margin:0 0 12px}
+  p.run{margin:14px 0 4px}
+  b.k{display:inline-block;min-width:1.4em;text-align:center;border:1px solid #cfccc4;border-radius:6px;padding:0 4px;background:#fff;font-weight:600}
+  svg.ic{width:20px;height:20px;vertical-align:-4px;color:var(--accent,#1f5fa8);border:1px solid #cfccc4;border-radius:6px;background:#fff;padding:1px}
+  .copy2{font:inherit;font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent,#1f5fa8);background:var(--accent,#1f5fa8);color:#fff;cursor:pointer}
+  .ok2{color:#2d7a46;font-weight:600}
+  .mock{max-width:300px;margin:8px 0 2px;padding-top:22px !important;border:1px solid #d6d3cb;border-radius:12px;background:#fff;padding:10px 12px;font-size:13px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .mock .mt{font-weight:600;margin-bottom:6px}
+  .mock .ml{color:#6b6a65;font-size:11px;margin-top:4px}
+  .mock .mf{border:1px solid #cfccc4;border-radius:7px;padding:5px 8px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  .mock .ms{padding:6px 2px;border-top:1px solid #eee}
+  .mock .ms small{color:#6b6a65}
+  .mock .ms.g{color:#6b6a65}
+  .mock .cur{color:var(--accent,#1f5fa8);animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .mock .mc{position:absolute;right:8px;top:6px;font-size:10px;color:#9a988f;text-transform:uppercase;letter-spacing:.05em}
+</style>
+<style id="design-refresh">
+:root{--ink:#1f1b17;--ink2:#4a433c;--ink3:#7a7168;--line:#e7e1d8;--paper:#F6F3EE;--burg:#7A1F2B;--burg2:#5c1720;--rose:#D0566A;--brown:#8a5a2b;--blue:#1f4e8c;--green:#2e6b4f;--esp:#1B2A41;
+--sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,Cambria,"Times New Roman",serif}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;border-top:0}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--burg) 0 25%,var(--brown) 25% 50%,var(--blue) 50% 75%,var(--green) 75%)}
+.wrap{padding-top:34px}
+h1{font-family:var(--serif);color:var(--esp);font-weight:600;font-size:34px;line-height:1.2;letter-spacing:0;margin-bottom:10px}
+h1.brand::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;vertical-align:-.06em;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4=") center/contain no-repeat}
+h2{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:22px;border-top-color:var(--line)}
+h3{font-family:var(--serif);color:var(--ink)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--burg)}
+.by,.top,.small,.hint,.lede{color:var(--ink2)}.lede{font-size:18px}
+.top a{font-weight:600}
+.card,.lic{border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(31,27,23,.05),0 8px 20px rgba(31,27,23,.05);background:#fff}
+.card{border-top:4px solid var(--brown)}.card:nth-of-type(4n+2){border-top-color:var(--blue)}.card:nth-of-type(4n+3){border-top-color:var(--green)}.card:nth-of-type(4n){border-top-color:var(--burg)}
+.card h2{border:0;padding:0;margin-top:0;font-size:21px}
+.bm{background:var(--burg);border-radius:999px;padding:13px 24px;box-shadow:0 6px 16px rgba(122,31,43,.3);font-size:16px;font-weight:600}
+.bm:hover{background:var(--burg2)}
+.btn{background:var(--esp);border-radius:999px;padding:10px 20px;font-weight:600;box-shadow:0 2px 6px rgba(27,42,65,.2)}
+.btn:hover{background:var(--burg);color:#fff}
+.btn:first-child{background:var(--burg)}.btn:first-child:hover{background:var(--burg2)}
+.btn:not(:first-child){background:#fff;color:var(--ink);border:1px solid #d8d0c4;box-shadow:none}.btn:not(:first-child):hover{border-color:var(--blue);color:var(--blue)}
+button{font-family:var(--sans);border-color:#d8d0c4;border-radius:999px;min-height:40px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+code,pre{background:#efe9e0}
+table{border-radius:10px;overflow:hidden}th{background:#efe9e0;font-weight:600}th,td{border-color:var(--line)}
+strong,b{color:inherit}
+footer{color:var(--ink3);border-top:1px solid var(--line);padding-top:14px}
+input,textarea,select{border-color:#d8d0c4!important;border-radius:10px!important}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(31,78,140,.25);outline-offset:1px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:24px 14px 48px}h1{font-size:28px}h2{font-size:20px}.card{padding:16px}.bm{display:block;text-align:center}.btn{display:block;text-align:center;margin:8px 0}}
+</style>
+<style id="bw-logo">h1.brand.has-logo::before{display:none!important}</style>
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuNSIgZmlsbD0iIzFCMkE0MSIvPjxyZWN0IHg9IjMuMjUiIHk9IjIuNSIgd2lkdGg9IjIiIGhlaWdodD0iMTEiIHJ4PSIwLjUiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNNi4yNSAyLjUgSDkgQTIuNSAyLjUgMCAwIDEgOSA3LjUgSDYuMjUgWiIgZmlsbD0iI0Y2RjNFRSIvPjxwYXRoIGQ9Ik02LjI1IDguNSBIMTAuMjUgQTIuNSAyLjUgMCAwIDEgMTAuMjUgMTMuNSBINi4yNSBaIiBmaWxsPSIjRDk2NjdBIi8+PC9zdmc+Cg==">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4K">
+<link rel="apple-touch-icon" href="https://board-watch.github.io/icon-180.png">
+<meta property="og:image" content="https://board-watch.github.io/icon-512.png">
+<!-- PWA:START -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1B2A41">
+<meta name="application-name" content="BoardWatch">
+<meta name="apple-mobile-web-app-title" content="BoardWatch">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})</script>
+<!-- PWA:END -->
+</head>
+<body>
+<div class="wrap">
+  <h1 class="brand has-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="26" height="26" style="vertical-align:-3px;margin-right:8px" role="img" aria-label="BoardWatch"><rect width="64" height="64" rx="14" fill="#1B2A41"/><rect x="15.93" y="13.73" width="5.88" height="36.54" rx="1.26" fill="#F6F3EE"/><path d="M23.91 13.73 H36.94 A8.61 8.61 0 0 1 45.48 21.29 H23.91 Z" fill="#4A5870"/><path d="M23.91 23.39 H45.48 A8.61 8.61 0 0 1 36.94 30.95 H23.91 Z" fill="#8E9AAD"/><path d="M23.91 33.05 H39.45 A8.61 8.61 0 0 1 48.00 40.61 H23.91 Z" fill="#D9667A"/><path d="M23.91 42.71 H48.00 A8.61 8.61 0 0 1 39.45 50.27 H23.91 Z" fill="#F6F3EE"/></svg>BoardWatch · Supreme Court</h1>
+  <p class="by">Created by <b>Adv. Virendrasinh V. Tapkir</b> · preview for testing</p>
+  <p class="lede">Watches the Supreme Court of India display board for your matters, shows how many items are still to be called before yours and which of them are already over, and alerts you as your item gets close.</p>
+
+  <p class="small" style="margin:0 0 14px"><b>One bookmark for every court.</b> This bookmark, <b>BoardWatch</b>, also works on the Bombay and Delhi High Court boards: it works out which court site you are on and loads the right tracker.</p>
+  <div class="card">
+    <h2>1. Install (once)</h2>
+    <p class="small" style="margin:0 0 4px"><b>Updates itself.</b> Set the bookmark up once: each time you click it, it loads the latest version of the tracker. You never need to add it again.</p>
+    <div class="row">
+      <a class="bm" id="bm" href="javascript:(async()%3D%3E%7Bconst%20t%3D%5B%5B%2F(%5E%7C%5C.)bombayhighcourt%5C.(nic%7Cgov)%5C.in%24%2F%2C'bhc-tracker.js'%2C'bhcTrackerCode'%2C'%2F*!%20BHC%20Board%20Tracker'%5D%2C%5B%2F(%5E%7C%5C.)delhihighcourt%5C.nic%5C.in%24%2F%2C'dhc-tracker.js'%2C'dhcTrackerCode'%2C'%2F*!%20DHC%20Board%20Tracker'%5D%2C%5B%2F(%5E%7C%5C.)sci%5C.gov%5C.in%24%2F%2C'sc-tracker.js'%2C'scTrackerCode'%2C'%2F*!%20SC%20Board%20Tracker'%5D%5D.find(t%3D%3Et%5B0%5D.test(location.hostname))%3Bif(!t)%7Bconst%20t%3Ddocument.createElement('div')%3Breturn%20t.style.cssText%3D'position%3Afixed%3Bz-index%3A2147483647%3Bleft%3A50%25%3Btop%3A16px%3Btransform%3AtranslateX(-50%25)%3Bmax-width%3A92vw%3Bbackground%3A%231B2A41%3Bcolor%3A%23F6F3EE%3Bfont%3A15px%2F1.45%20system-ui%2Csans-serif%3Bpadding%3A14px%2016px%3Bborder-radius%3A12px%3Bbox-shadow%3A0%208px%2030px%20rgba(0%2C0%2C0%2C.35)'%2Ct.innerHTML%3D'%3Cb%3EBoardWatch%3C%2Fb%3E%20works%20on%20a%20court%5C's%20display%20board.%20Open%20one%2C%20then%20tap%20BoardWatch%20again%3A%3Cbr%3E'%2B%5B%5B'Bombay%20HC'%2C'https%3A%2F%2Fbombayhighcourt.gov.in%2F'%5D%2C%5B'Delhi%20HC'%2C'https%3A%2F%2Fdelhihighcourt.nic.in%2F'%5D%2C%5B'Supreme%20Court'%2C'https%3A%2F%2Fcdb.sci.gov.in%2F'%5D%5D.map(t%3D%3E'%3Ca%20style%3D%22color%3A%23F6F3EE%3Bdisplay%3Ainline-block%3Bmargin%3A8px%2014px%200%200%3Btext-decoration%3Aunderline%22%20href%3D%22'%2Bt%5B1%5D%2B'%22%3E'%2Bt%5B0%5D%2B'%3C%2Fa%3E').join('')%2B'%3Ca%20style%3D%22color%3A%23D9667A%3Bfloat%3Aright%3Bmargin-top%3A8px%3Bcursor%3Apointer%22%20id%3D%22bwx%22%3EClose%3C%2Fa%3E'%2Cdocument.body.appendChild(t)%2Cvoid(t.querySelector('%23bwx').onclick%3D()%3D%3Et.remove())%7Dconst%5B%2Ce%2Co%2Cr%5D%3Dt%2Ca%3Dt%3D%3E'string'%3D%3Dtypeof%20t%26%26t.startsWith(r)%2Cn%3Dasync%20t%3D%3E%7Bconst%20o%3Dnew%20t.AbortController%2Cr%3DsetTimeout(()%3D%3Eo.abort()%2C12e3)%3Btry%7Bconst%20r%3Dawait%20t.fetch('https%3A%2F%2Fraw.githubusercontent.com%2Fvirenvtapkir-lgtm%2Fcourt-board-trackers%2Fmain%2F'%2Be%2C%7Bcache%3A'no-store'%2Csignal%3Ao.signal%7D)%3Bif(!r.ok)throw%20Error(r.status)%3Bconst%20n%3Dawait%20r.text()%3Bif(!a(n))throw%20Error('bad')%3Breturn%20n%7Dfinally%7BclearTimeout(r)%7D%7D%2Cc%3Dt%3D%3EUint8Array.from(atob(t)%2Ct%3D%3Et.charCodeAt(0))%3Blet%20i%3Bif(location.hash.startsWith('%23bwsc%3D'))try%7Bconst%20t%3DJSON.parse(decodeURIComponent(location.hash.slice(6)))%3Bhistory.replaceState(null%2C''%2Clocation.pathname%2Blocation.search)%2Ca(t.c)%26%26await(async%20t%3D%3E%7Bconst%20e%3Dt.lastIndexOf('%5Cn%2F%2F%23bwsig%3D')%3Bif(e%3C0)return!1%3Bconst%20o%3Dawait%20crypto.subtle.importKey('raw'%2Cc('BNgoRT%2FtpjuQH7%2FAObUJ4ojM%2FCg9DbKOiZTDfTX4th90IkJUcCQZp%2FVRkK861fEUZ50fUz%2BAdkqrSwMFkD1UDR8%3D')%2C%7Bname%3A'ECDSA'%2CnamedCurve%3A'P-256'%7D%2C!1%2C%5B'verify'%5D)%3Breturn%20crypto.subtle.verify(%7Bname%3A'ECDSA'%2Chash%3A'SHA-256'%7D%2Co%2Cc(t.slice(e%2B10).trim())%2C(new%20TextEncoder).encode(t.slice(0%2Ce)))%7D)(t.c)%26%26(i%3Dt.c%2CsessionStorage.setItem('scHandoff'%2CJSON.stringify(t.s%7C%7C%7B%7D)))%7Dcatch(t)%7B%7Dif(!i)try%7Bi%3Dawait%20n(window)%7Dcatch(t)%7Btry%7Bconst%20t%3Ddocument.createElement('iframe')%3Bt.style.display%3D'none'%2Ct.src%3D'%2Frobots.txt%3Ftracker'%2Cdocument.documentElement.appendChild(t)%2Cawait%20new%20Promise((e%2Co)%3D%3E%7Bt.onload%3De%2CsetTimeout(o%2C8e3)%7D)%3Btry%7Bi%3Dawait%20n(t.contentWindow)%7Dfinally%7Bt.remove()%7D%7Dcatch(t)%7B%7D%7Dif(i)try%7BlocalStorage.setItem(o%2Ci)%7Dcatch(t)%7B%7Delse%20try%7Bi%3DlocalStorage.getItem(o)%7Dcatch(t)%7B%7Dif(!a(i))return%2F%5Ewdb%5C.sci%5C.gov%5C.in%24%2F.test(location.hostname)%3Fvoid(confirm('BoardWatch%3A%20this%20page%20cannot%20download%20the%20tracker.%20Open%20the%20main%20Supreme%20Court%20board%2C%20tap%20BoardWatch%20there%2C%20then%20%22Open%20the%20full%20lists%22.')%26%26(location.href%3D'https%3A%2F%2Fcdb.sci.gov.in%2F%23bw-lists'))%3Avoid%20alert('BoardWatch%3A%20couldn%5C't%20load%20the%20tracker.%20Check%20your%20internet%20connection%20and%20try%20again.')%3Bconst%20s%3Ddocument.createElement('script')%3Bs.textContent%3Di%2C(document.head%7C%7Cdocument.documentElement).appendChild(s)%2Cs.remove()%7D)()%3B" onclick="document.getElementById('dh').hidden=false;return false;">BoardWatch</a>
+      <span class="hint">← drag this button to your Chrome bookmarks bar</span>
+    </div>
+    <p class="hint" id="dh" hidden>Don't click it here: drag it to your bookmarks bar. Then open cdb.sci.gov.in (the Supreme Court display board) and click the bookmark there.</p>
+    <p class="small">Can't see the bookmarks bar? Press <code>Ctrl+Shift+B</code> (Windows) or <code>⌘+Shift+B</code> (Mac).
+      Or create the bookmark by hand: copy the code below, add a new bookmark named <b>BoardWatch</b>, and paste the code as its URL.</p>
+    <div class="row"><button id="copy">Copy bookmark code</button><span id="ok"></span></div>
+    <p class="small"><b>Already have BoardWatch BHC or BoardWatch DHC?</b> They keep working. You can replace them with this one bookmark, which does both and the Supreme Court.</p>
+  </div>
+
+  <div class="card" id="phone">
+    <h2>On a phone: set it up once (about 2 minutes)</h2>
+    <p class="small" style="margin:0 0 10px">On a phone you can't drag the button, so you make the bookmark yourself: save any page as a bookmark, then replace its address with the tracker's code. Open the steps for your phone:</p>
+    <details class="ph" id="ph-android">
+      <summary>Android phone (Chrome)</summary>
+      <ol class="steps">
+        <li><b>Open this page in Chrome.</b> If you came here from WhatsApp, tap <b class="k">⋮</b> at the top right and choose <b>Open in Chrome</b> first.</li>
+        <li>Tap <button type="button" class="copy2">Copy bookmark code</button> <span class="ok2"></span><br><span class="small">The code is now on your phone's clipboard, ready to paste.</span></li>
+        <li>Tap <b class="k">⋮</b> at the top right of Chrome, then tap the star <b class="k">☆</b> at the top of the menu. Chrome saves this page as a bookmark and shows <b>Bookmarked</b> at the bottom of the screen. Tap <b>Edit</b> on that bar.
+          <br><span class="small">Missed it? Tap <b class="k">⋮</b> → <b>Bookmarks</b> → <b>Mobile bookmarks</b>, then tap <b class="k">⋮</b> next to this page → <b>Edit</b>.</span></li>
+        <li>In <b>Name</b>, delete what is there and type <b>BoardWatch</b>.</li>
+        <li>In <b>URL</b>, delete everything. Then press and hold in the empty box and tap <b>Paste</b>. The address should now start with <code>javascript:</code>
+          <div class="mock"><div class="mt">Edit bookmark</div><div class="ml">Name</div><div class="mf">BoardWatch</div><div class="ml">URL</div><div class="mf">javascript:(async()%3D%3E%7Bconst…</div><div class="mc">Illustration</div></div></li>
+        <li>Tap the back arrow <b class="k">←</b> at the top left. The bookmark saves by itself.</li>
+      </ol>
+      <p class="run"><b>Every court day, to run it:</b></p>
+      <ol class="steps" start="7">
+        <li>Open <b>cdb.sci.gov.in</b> in Chrome.</li>
+        <li>Tap the address bar at the top and type <b>BoardWatch</b>. In the list that drops down, tap the line with the star <b class="k">☆</b> called <b>BoardWatch</b> (not the Google search line). The page turns into your tracker.
+          <div class="mock"><div class="mf">BoardWatch<span class="cur">|</span></div><div class="ms">☆ <b>BoardWatch</b><br><small>javascript:(async()…</small></div><div class="ms g">🔍 BoardWatch <small>Google search</small></div><div class="mc">Illustration</div></div></li>
+      </ol>
+    </details>
+    <details class="ph" id="ph-iphone">
+      <summary>iPhone (Safari)</summary>
+      <ol class="steps">
+        <li><b>Open this page in Safari.</b> If you came here from WhatsApp or another app, tap the Safari icon or <b>Open in Safari</b> first.</li>
+        <li>Tap <button type="button" class="copy2">Copy bookmark code</button> <span class="ok2"></span><br><span class="small">The code is now on your phone's clipboard, ready to paste.</span></li>
+        <li>Tap the Share button <svg class="ic" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2"/></svg> (at the bottom; on newer iPhones tap <b class="k">•••</b> first, then <b>Share</b>). Scroll down, tap <b>Add Bookmark</b>, change the name to <b>BoardWatch</b>, and tap <b>Save</b>.</li>
+        <li>Tap the Bookmarks button <svg class="ic" viewBox="0 0 24 24" aria-label="Bookmarks"><path d="M12 6.5C10 4.8 7 4.5 3.5 5v13c3.5-.5 6.5-.2 8.5 1.5 2-1.7 5-2 8.5-1.5V5C17 4.5 14 4.8 12 6.5Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> (on newer iPhones: <b class="k">•••</b> → <b>Bookmarks</b>). Tap <b>Edit</b> at the bottom right, then tap <b>BoardWatch</b> in the list.</li>
+        <li>Tap the address line under the name, tap <b class="k">ⓧ</b> to clear it, then press and hold in the empty line and tap <b>Paste</b>. It should now start with <code>javascript:</code>
+          <div class="mock"><div class="mt">Edit Bookmark</div><div class="mf">BoardWatch</div><div class="mf">javascript:(async()%3D%3E%7Bconst…</div><div class="mc">Illustration</div></div></li>
+        <li>Tap <b>Done</b> on the keyboard, go back, and tap <b>Done</b> again.</li>
+      </ol>
+      <p class="run"><b>Every court day, to run it:</b></p>
+      <ol class="steps" start="7">
+        <li>Open <b>cdb.sci.gov.in</b> in Safari.</li>
+        <li>Tap the address bar and type <b>BoardWatch</b>. Under <b>Bookmarks and History</b>, tap <b>BoardWatch</b>. The page turns into your tracker.
+          <br><span class="small">Or tap the Bookmarks button <svg class="ic" viewBox="0 0 24 24" aria-label="Bookmarks"><path d="M12 6.5C10 4.8 7 4.5 3.5 5v13c3.5-.5 6.5-.2 8.5 1.5 2-1.7 5-2 8.5-1.5V5C17 4.5 14 4.8 12 6.5Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> and tap <b>BoardWatch</b>.</span></li>
+      </ol>
+    </details>
+    <p class="small" style="margin:12px 0 4px"><b>Page didn't change?</b> Open the bookmark to edit it again and check that its address starts with <code>javascript:</code>. Some phones drop that word when pasting: type <code>javascript:</code> back in at the very start. Also check that you ran it on cdb.sci.gov.in, not on this page.</p>
+    <p class="small" style="margin:8px 0 0">With no internet signal, the bookmark runs the last version it saved on your phone. Keep the screen on with the tracker open: phones pause pages in the background or when the screen locks, so it only updates and beeps while it is on screen. Desktop alerts don't work on phones.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Use it on a court day</h2>
+    <ol>
+      <li>Open <b>cdb.sci.gov.in</b>, the Supreme Court's display board (also linked from sci.gov.in → Display Boards).</li>
+      <li>Click the <b>BoardWatch</b> bookmark. The page turns into your tracker.</li>
+      <li>Type your matters, one per line: the court number and your item number, as on the cause list. Then click <b>Save and track</b>.
+        <pre>Court 5 item 23
+C11 41 | Sharma SLP
+RC1 4</pre>
+        <b>RC1</b> and <b>RC2</b> are the Registrar Courts. Anything after <b>|</b> is your own note.</li>
+      <li>For judges' names, case details and results, tap <b>Open the full lists</b> at the top of the tracker, then tap the <b>BoardWatch</b> bookmark once more on the page that opens (wdb.sci.gov.in). Your matters come with you. On the full lists you can also type a judge's name instead of the court (<code>Narasimha 23</code>, or <code>CJI 12</code> for the Chief Justice's court), and have the tracker find your matters by your name or AOR code.</li>
+      <li>Keep the tab open. Turn on <b>Sound</b> and <b>Desktop alerts</b> if you want to be alerted while you're in another tab or another court.</li>
+    </ol>
+    <p class="small">The full-lists site doesn't let a page download anything, so the tracker carries itself across from the main board. If it says its copy is old, go back to the main board and tap <b>Open the full lists</b> again.</p>
+  </div>
+
+  <div class="card">
+    <h2>What you see</h2>
+    <ul>
+      <li>For each matter: the court, the item on board now, your item, and the items still to be called before yours. The tab title shows the same counts, for example <code>5:7 · 11:2</code>.</li>
+      <li>What the item on board is: in turn, a <b>passed-over matter called again</b>, a <b>mentioning</b>, or an item being passed over. These don't move the court's regular position, so your count stays right.</li>
+      <li><b>Court messages</b> from the board (for example a bench not sitting after lunch), with an alert when one appears; a message that the bench won't sit is shown on the card.</li>
+      <li>Around what time your matter is likely to be reached, from the court's pace in the last hour or so. Court hours default to 10:30 to 4, with lunch 1 to 2, and can be changed under <b>Edit matters</b>.</li>
+      <li>On the full lists: the bench, your case number and parties, connected matters, the matters still to be called before yours, and the items already <b>over</b> with their result (for example "Dismissed" or "List after 4 weeks"). Items already over aren't counted, so your count is the real number left. If the board has gone past your item and it isn't marked over, you're told it was passed over or skipped.</li>
+      <li><b>Find my matters automatically</b> (full lists): type your name as the lists print it in the advocates column, or your AOR code. The tracker reads every court's list and adds the matters that name you.</li>
+      <li>A <b>Simple</b> view with just the counts, status and likely time for each matter, and a <b>Detailed</b> view with everything above, plus the whole board.</li>
+    </ul>
+  </div>
+
+<!-- FEEDBACK:START (public copy: Google Form) -->
+<style>
+  #fb textarea,#fb input,#fb select{font:inherit;font-size:16px;width:100%;border:1px solid #cfccc4;border-radius:8px;padding:8px 10px;background:#fff;color:#1c1c1a}
+  #fb textarea{min-height:96px;resize:vertical}
+  #fb label{display:block;font-size:13px;color:#4a4945;margin:10px 0 4px}
+  #fb .fbrow{display:flex;gap:10px;flex-wrap:wrap}
+  #fb .fbrow>div{flex:1 1 200px}
+  #fbmsg{font-size:13px;margin-left:8px}
+  #fbmsg.ok{color:#2d6a3e} #fbmsg.err{color:#9a3b1f}
+  #wa .warow{display:flex;gap:8px;flex-wrap:wrap}
+  #wa .warow button{border-radius:99px;padding:9px 16px;min-height:40px}
+  #wa input{font:inherit;font-size:16px;width:100%;max-width:320px;border:1px solid #cfccc4;border-radius:8px;padding:8px 10px;background:#fff;color:#1c1c1a}
+  #wa label{display:block;font-size:13px;color:#4a4945;margin:12px 0 4px}
+  #wamsg{font-size:13px;color:#9a3b1f;margin-top:6px}
+</style>
+<div class="card" id="wa" data-page="SC">
+  <h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">WhatsApp updates <span style="font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:#fff1cc;color:#7a5600;border-radius:99px;padding:3px 9px">Under construction</span></h2>
+  <p class="small" style="margin:0 0 10px">We are looking at sending tracker updates to WhatsApp, such as a message when your matter is a few items away. Would you use it?</p>
+  <label for="wawho" style="margin-top:0">Your name (optional)</label><input id="wawho" maxlength="120" autocomplete="name">
+  <div class="warow" style="margin-top:12px"><button type="button" class="ghost" data-wa="Yes">Yes, I'd use it</button><button type="button" class="ghost" data-wa="Maybe">Maybe</button><button type="button" class="ghost" data-wa="No">No</button></div>
+  <div id="wamsg" role="status"></div>
+</div>
+<script>
+(() => {
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd8wGJ_sKbPfaLxUR_NRYMOimeq_WY3j3iizt1X2kU9EzaTvg/';
+  const $ = id => document.getElementById(id), box = $('wa'), page = box.dataset.page, msg = $('wamsg'), KEY = 'waPoll';
+  const done = a => {
+    box.querySelector('.warow').innerHTML = '<span class="small">Thank you. You answered <b>' + a + '</b>.</span>';
+    $('wawho').style.display = 'none'; box.querySelector('label[for=wawho]').style.display = 'none';
+  };
+  try { const a = localStorage.getItem(KEY); if (a) done(a); } catch (e) { /* storage blocked */ }
+  box.querySelectorAll('button[data-wa]').forEach(b => b.onclick = async () => {
+    const a = b.dataset.wa, f = new URLSearchParams();
+    f.set('entry.779935683', page === 'SC' ? 'SC' : page === 'DHC' ? 'Delhi HC' : 'BHC');
+    f.set('entry.1869582273', 'WhatsApp updates poll');
+    f.set('entry.355932989', $('wawho').value.trim().slice(0, 120));
+    f.set('entry.866870448', a + ' (asked on the install page)');
+    box.querySelectorAll('button[data-wa]').forEach(x => { x.disabled = true; }); msg.textContent = 'Sending…';
+    try {
+      await fetch(FORM + 'formResponse', { method: 'POST', mode: 'no-cors', body: f });
+      try { localStorage.setItem(KEY, a); } catch (e) { /* ignore */ }
+      msg.textContent = ''; done(a);
+    } catch (e) {
+      box.querySelectorAll('button[data-wa]').forEach(x => { x.disabled = false; });
+      msg.textContent = 'Could not send from here. A form will open with your answer filled in: tap Submit there.';
+      window.open(FORM + 'viewform?usp=pp_url&' + f.toString(), '_blank', 'noopener');
+    }
+  });
+})();
+</script>
+<div class="card" id="fb" data-page="SC">
+  <h2>Feedback</h2>
+  <p class="small" style="margin:0 0 4px">Found a problem, a court it reads wrongly, or something you'd like it to do? Write it here and tap <b>Send feedback</b>. It goes straight to the author. No sign-in needed, and only the author can read it.</p>
+  <div class="fbrow">
+    <div><label for="fbkind">What is it about?</label>
+      <select id="fbkind"><option>Something is wrong</option><option>A suggestion</option><option>Install or setup trouble</option><option>Other</option></select></div>
+    <div><label for="fbwho">Your name or contact (optional)</label><input id="fbwho" maxlength="120" autocomplete="name"></div>
+  </div>
+  <label for="fbtext">Your feedback</label>
+  <textarea id="fbtext" maxlength="3000" placeholder="E.g. the date, court number, item number and what the tracker showed against what happened."></textarea>
+  <div class="row"><button id="fbsend" type="button">Send feedback</button><span id="fbmsg" role="status"></span></div>
+</div>
+<script>
+(() => {
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd8wGJ_sKbPfaLxUR_NRYMOimeq_WY3j3iizt1X2kU9EzaTvg/';
+  const $ = id => document.getElementById(id), page = $('fb').dataset.page, msg = $('fbmsg');
+  const say = (t, c) => { msg.textContent = t; msg.className = c || ''; };
+  $('fbsend').onclick = async () => {
+    const t = $('fbtext').value.trim();
+    if (!t) { say('Please write something first.', 'err'); return; }
+    const f = new URLSearchParams();
+    f.set('entry.779935683', page === 'SC' ? 'SC' : page === 'DHC' ? 'Delhi HC' : 'BHC');
+    f.set('entry.1869582273', $('fbkind').value);
+    f.set('entry.355932989', $('fbwho').value.trim().slice(0, 120));
+    f.set('entry.866870448', t.slice(0, 3000));
+    $('fbsend').disabled = true; say('Sending\u2026');
+    try {
+      await fetch(FORM + 'formResponse', { method: 'POST', mode: 'no-cors', body: f });
+      $('fbtext').value = ''; say('Thank you. The author will see this.', 'ok');
+    } catch (e) {
+      say('Could not send from here. A form will open with your note filled in: tap Submit there.', 'err');
+      window.open(FORM + 'viewform?usp=pp_url&' + f.toString(), '_blank', 'noopener');
+    } finally { $('fbsend').disabled = false; }
+  };
+})();
+</script>
+<!-- FEEDBACK:END -->
+
+  <div class="lic"><b>Preview for testing. © 2026 Adv. Virendrasinh V. Tapkir. All rights reserved.</b> This page and the tracker are shared with colleagues for testing only. They are licensed solely for tracking your own matters and may not be copied, modified, reverse-engineered, de-obfuscated, sold or passed on, in whole or in part, without the author's prior written permission. Please send feedback and problems to the author.</div>
+  <p class="small">Runs entirely in your own browser. Each time you click the bookmark it downloads the latest tracker from <a href="https://github.com/virenvtapkir-lgtm/court-board-trackers">github.com/virenvtapkir-lgtm/court-board-trackers</a> and keeps a copy in your browser; after that it talks only to the Supreme Court's own sites (cdb.sci.gov.in and wdb.sci.gov.in). Your matters are not sent anywhere. Not an official tool: always confirm the position in court.
+    Version 1.0, updates itself.</p>
+</div>
+<script>
+  const code = document.getElementById('bm').getAttribute('href');
+  document.getElementById('copy').onclick = async () => {
+    const ok = document.getElementById('ok');
+    try { await navigator.clipboard.writeText(code); ok.textContent = 'Copied.'; }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok.textContent = 'Copied.'; } catch (e2) { ok.textContent = 'Copy failed. Select and copy by hand.'; }
+      t.remove();
+    }
+  };
+</script>
+<script id="phone-js">
+  (() => {
+    const ua = navigator.userAgent, id = /iPhone|iPad|iPod/.test(ua) ? 'ph-iphone' : /Android/.test(ua) ? 'ph-android' : null;
+    if (id) document.getElementById(id).open = true;
+    const code = document.getElementById('bm').getAttribute('href');
+    document.querySelectorAll('.copy2').forEach(b => b.addEventListener('click', async () => {
+      const ok = b.nextElementSibling;
+      try { await navigator.clipboard.writeText(code); ok.textContent = 'Copied.'; }
+      catch (e) {
+        const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); ok.textContent = 'Copied.'; } catch (e2) { ok.textContent = 'Copy failed: use the button above.'; }
+        t.remove();
+      }
+    }));
+  })();
+</script>
+</body>
+</html>
