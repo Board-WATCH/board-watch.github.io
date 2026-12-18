@@ -92,6 +92,7 @@ a{color:var(--blue)}
 <!-- PHASE-A -->
 <h2>My matters today</h2>
 <div id="ban" class="ban" hidden></div>
+<div id="sit"></div>
 <p class="muted">Where each court has reached, from the shared board record (about every 5 minutes, so up to 10 minutes behind the court). Your tracker on the court site is live.</p>
 <div id="al" class="al" hidden></div>
 <div id="watch"></div>
@@ -326,6 +327,19 @@ function renderAlerts(){var box=$('al'),n=alertMatters().length;box.textContent=
     box.appendChild(el('p',null,n?'Free. Works with the app closed and the phone locked.':'Add a matter with its item number first.'))}
   if(alErr)box.appendChild(el('p','msg',alErr))}
 
+// court sitting days (sitting.json from the board record): say when a watched court is not sitting today
+function renderSit(){var box=$('sit'),today=ist().date;
+  var keys=S.w.filter(function(w){return !w.d||w.d===today}).map(function(w){return w.c==='bhc'?'bhc-'+w.b:'dhc'});
+  if(!keys.length)keys=['bhc-B','dhc'];
+  keys=keys.filter(function(k,i){return keys.indexOf(k)===i});
+  getJSON('sitting.json').then(function(d){box.textContent='';if(!d||d.today!==today||!d.courts)return;
+    keys.forEach(function(k){var c=d.courts[k];if(!c||!c.today||c.today[0]==='open')return;
+      var st=c.today[0],why=String(c.today[1]||''),n=el('div','ban'),b=el('b');
+      b.textContent=c.name+(st==='closed'?': not sitting today.':st==='vacation'?': '+(why||'vacation')+'.':':');n.appendChild(b);
+      var t=st==='closed'?(why?' '+why.replace(/\.?$/,'.'):''):st==='vacation'?(/vacation bench/i.test(why)?'':' Only vacation benches sit.'):' '+why;
+      if(c.next)t+=' Next regular sitting day: '+fmtDay(c.next)+'.';
+      n.appendChild(document.createTextNode(t));box.appendChild(n)})
+  }).catch(function(){})}
 function render(){
   var root=$('watch');root.textContent='';$('empty').hidden=S.w.length>0;
   S.w.forEach(function(w,i){
@@ -339,7 +353,7 @@ function render(){
     box.appendChild(el('div','muted','Loading\u2026'));
     source(w.c,w.b).then(function(d){if(w.c==='bhc'&&!w.court){resolveCourt(w,d);if(w.court){ttl.textContent='Bombay HC \u00b7 '+BENCH[w.b]+' \u00b7 Court '+w.court;syncAlerts()}}if(!w.court){box.textContent='';box.appendChild(el('div','muted','The court room for this judge is not on today\u2019s board record yet.'));return}box.textContent='';var cls=w.c==='bhc'?viewBHC(w,d,box):viewDHC(w,d,box);if(cls&&cls!=='wait')card.classList.add(cls)})
       .catch(function(){box.textContent='';box.appendChild(el('div','muted',navigator.onLine===false?'You are offline.':'Could not reach the board record. Try Refresh.'))});
-  });renderAlerts()}
+  });renderAlerts();renderSit()}
 
 // add form
 var addC='bhc';
