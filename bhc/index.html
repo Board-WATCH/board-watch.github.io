@@ -52,17 +52,30 @@
   @keyframes bl{50%{opacity:0}}
   .mock .mc{position:absolute;right:8px;top:6px;font-size:10px;color:#9a988f;text-transform:uppercase;letter-spacing:.05em}
 </style>
+<style id="bw-logo">h1.brand.has-logo::before{display:none!important}</style>
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuNSIgZmlsbD0iIzFCMkE0MSIvPjxyZWN0IHg9IjMuMjUiIHk9IjIuNSIgd2lkdGg9IjIiIGhlaWdodD0iMTEiIHJ4PSIwLjUiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNNi4yNSAyLjUgSDkgQTIuNSAyLjUgMCAwIDEgOSA3LjUgSDYuMjUgWiIgZmlsbD0iI0Y2RjNFRSIvPjxwYXRoIGQ9Ik02LjI1IDguNSBIMTAuMjUgQTIuNSAyLjUgMCAwIDEgMTAuMjUgMTMuNSBINi4yNSBaIiBmaWxsPSIjRDk2NjdBIi8+PC9zdmc+Cg==">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4K">
+<link rel="apple-touch-icon" href="https://board-watch.github.io/icon-180.png">
+<meta property="og:image" content="https://board-watch.github.io/icon-512.png">
+<!-- PWA:START -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1B2A41">
+<meta name="application-name" content="BoardWatch">
+<meta name="apple-mobile-web-app-title" content="BoardWatch">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})</script>
+<!-- PWA:END -->
 <style id="design-refresh">
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 :root{--ink:#1f1b17;--ink2:#4a433c;--ink3:#7a7168;--line:#e7e1d8;--paper:#F6F3EE;--burg:#7A1F2B;--burg2:#5c1720;--rose:#D0566A;--brown:#8a5a2b;--blue:#1f4e8c;--green:#2e6b4f;--esp:#1B2A41;
---sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,Cambria,"Times New Roman",serif}
+--sans:Inter,"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:var(--sans)}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;border-top:0}
 body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--burg) 0 25%,var(--brown) 25% 50%,var(--blue) 50% 75%,var(--green) 75%)}
 .wrap{padding-top:34px}
-h1{font-family:var(--serif);color:var(--esp);font-weight:600;font-size:34px;line-height:1.2;letter-spacing:0;margin-bottom:10px}
+h1{font-family:var(--sans);color:var(--esp);font-weight:700;font-size:34px;line-height:1.2;letter-spacing:-.022em;margin-bottom:10px}
 h1.brand::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;vertical-align:-.06em;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4=") center/contain no-repeat}
-h2{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:22px;border-top-color:var(--line)}
-h3{font-family:var(--serif);color:var(--ink)}
+h2{font-family:var(--sans);color:var(--ink);font-weight:650;font-size:22px;letter-spacing:-.012em;border-top-color:var(--line)}
+h3{font-family:var(--sans);color:var(--ink);font-weight:650}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--burg)}
 .by,.top,.small,.hint,.lede{color:var(--ink2)}.lede{font-size:18px}
 .top a{font-weight:600}
@@ -85,18 +98,6 @@ input,textarea,select{border-color:#d8d0c4!important;border-radius:10px!importan
 input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(31,78,140,.25);outline-offset:1px}
 @media (max-width:560px){body{font-size:16px}.wrap{padding:24px 14px 48px}h1{font-size:28px}h2{font-size:20px}.card{padding:16px}.bm{display:block;text-align:center}.btn{display:block;text-align:center;margin:8px 0}}
 </style>
-<style id="bw-logo">h1.brand.has-logo::before{display:none!important}</style>
-<link rel="icon" type="image/svg+xml" sizes="16x16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuNSIgZmlsbD0iIzFCMkE0MSIvPjxyZWN0IHg9IjMuMjUiIHk9IjIuNSIgd2lkdGg9IjIiIGhlaWdodD0iMTEiIHJ4PSIwLjUiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNNi4yNSAyLjUgSDkgQTIuNSAyLjUgMCAwIDEgOSA3LjUgSDYuMjUgWiIgZmlsbD0iI0Y2RjNFRSIvPjxwYXRoIGQ9Ik02LjI1IDguNSBIMTAuMjUgQTIuNSAyLjUgMCAwIDEgMTAuMjUgMTMuNSBINi4yNSBaIiBmaWxsPSIjRDk2NjdBIi8+PC9zdmc+Cg==">
-<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4K">
-<link rel="apple-touch-icon" href="https://board-watch.github.io/icon-180.png">
-<meta property="og:image" content="https://board-watch.github.io/icon-512.png">
-<!-- PWA:START -->
-<link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#1B2A41">
-<meta name="application-name" content="BoardWatch">
-<meta name="apple-mobile-web-app-title" content="BoardWatch">
-<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})</script>
-<!-- PWA:END -->
 </head>
 <body>
 <div class="wrap">
