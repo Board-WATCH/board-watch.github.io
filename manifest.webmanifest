@@ -1,0 +1,25 @@
+{
+  "name": "BoardWatch",
+  "short_name": "BoardWatch",
+  "description": "High Court display board trackers: open the court board with your tracker and see where your court rooms have reached.",
+  "id": "./app/",
+  "start_url": "./app/?source=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F3EE",
+  "theme_color": "#1B2A41",
+  "lang": "en-IN",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "boardwatch-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Open Bombay HC board", "short_name": "Bombay HC", "url": "./app/?go=bhc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Open Delhi HC board", "short_name": "Delhi HC", "url": "./app/?go=dhc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}

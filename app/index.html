@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BoardWatch</title>
+<meta name="description" content="BoardWatch on your phone: open the court board with your tracker, and see where your court rooms have reached.">
+<!-- PWA:START -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1B2A41">
+<meta name="application-name" content="BoardWatch">
+<meta name="apple-mobile-web-app-title" content="BoardWatch">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})</script>
+<!-- PWA:END -->
+<style>
+:root{--navy:#1B2A41;--burg:#7A1F2B;--brown:#7B4B2A;--blue:#2F5D8C;--green:#2E6B4F;--cream:#F6F3EE;--ink:#1f1b17;--ink2:#4a433c;--ink3:#7a7168;--line:#e7e1d8;
+--sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:var(--cream);padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2}
+header svg{width:30px;height:30px;flex:none}
+header b{font-size:20px;letter-spacing:-.01em}header b span{color:#E3A0AC}
+header small{margin-left:auto;font-size:12px;opacity:.75;text-align:right}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(31,27,23,.05)}
+h2{font-size:18px;margin:0 0 6px}
+p{margin:6px 0}
+.muted{color:var(--ink3);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.big{flex:1 1 140px;display:block;text-align:center;text-decoration:none;background:var(--burg);color:#fff;border:0;border-radius:14px;padding:14px 10px;font:600 16px var(--sans);cursor:pointer}
+.big.alt{background:var(--navy)}
+.big small{display:block;font-weight:400;font-size:12px;opacity:.85}
+button,select,input{font:inherit}
+.btn{background:#fff;color:var(--ink);border:1px solid #d8d0c4;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+select,input{width:100%;padding:10px;border:1px solid #d8d0c4;border-radius:10px;background:#fff;min-height:44px}
+label{display:block;font-size:14px;color:var(--ink2);margin:8px 0 2px}
+.hint{background:#efe9e0;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.hint ol{margin:4px 0;padding-left:20px}
+.w{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}
+.w.close{border-left-color:var(--burg)}.w.on{border-left-color:var(--green);background:#f1f7f3}.w.done{border-left-color:#bbb;opacity:.8}
+.w .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.w .t b{font-size:16px}
+.w .now{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2}
+.w .mine{font-weight:600;margin-top:4px}
+.w .x{background:none;border:0;color:var(--ink3);font-size:20px;cursor:pointer;padding:0 4px;min-height:0}
+.msg{font-size:13px;color:var(--burg);margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+footer{font-size:12px;color:var(--ink3);text-align:center;margin-top:20px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="10 8 44 48" aria-hidden="true"><rect x="12.88" y="10.25" width="7.00" height="43.50" rx="1.50" fill="#F6F3EE"/><path d="M22.38 10.25 H37.88 A10.25 10.25 0 0 1 48.05 19.25 H22.38 Z" fill="#4A5870"/><path d="M22.38 21.75 H48.05 A10.25 10.25 0 0 1 37.88 30.75 H22.38 Z" fill="#8E9AAD"/><path d="M22.38 33.25 H40.88 A10.25 10.25 0 0 1 51.05 42.25 H22.38 Z" fill="#D9667A"/><path d="M22.38 44.75 H51.05 A10.25 10.25 0 0 1 40.88 53.75 H22.38 Z" fill="#F6F3EE"/></svg>
+<b>Board<span>Watch</span></b>
+<small id="clock"></small>
+</header>
+<main>
+
+<section class="card" id="install" hidden>
+<h2>Put BoardWatch on your home screen</h2>
+<p class="muted">One tap from your home screen, with the BoardWatch logo.</p>
+<div id="inst-android" hidden><button class="big" id="inst-btn" type="button">Add to home screen</button></div>
+<div class="hint" id="inst-ios" hidden><ol>
+<li>This page must be open in <b>Safari</b>.</li>
+<li>Tap the <b>Share</b> button (on newer iPhones tap <b>•••</b> first).</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+<div class="hint" id="inst-other" hidden>In Chrome, tap <b>⋮</b> at the top right, then <b>Add to home screen</b> or <b>Install app</b>. If you came here from WhatsApp, choose <b>Open in Chrome</b> first.</div>
+</section>
+
+<section class="card">
+<h2>Run my tracker</h2>
+<p class="muted">Your tracker is the BoardWatch bookmark. It only runs on the court's own website, so this opens the court board in your browser, ready for the bookmark.</p>
+<div class="row" style="margin-top:10px">
+<a class="big" id="go-bhc" href="https://bombayhighcourt.gov.in/bhc/displayboard" target="_blank" rel="noopener">Bombay HC<small>opens the board</small></a>
+<a class="big alt" id="go-dhc" href="https://delhihighcourt.nic.in/" target="_blank" rel="noopener">Delhi HC<small>opens the board</small></a>
+</div>
+<div class="hint" id="run-android" hidden><b>Then:</b> tap the address bar, type <b>BoardWatch BHC</b> (or <b>DHC</b>) and tap the line with the star ☆. We copy the name for you, so you can also just paste it.</div>
+<div class="hint" id="run-ios" hidden><b>Then:</b> if the court page opens inside this app, tap the Safari compass at the bottom right to move it to Safari. Tap <b>Bookmarks</b> (the open book) and tap <b>BoardWatch BHC</b> (or <b>DHC</b>).</div>
+<p class="muted" style="margin-top:8px">No bookmark yet? Set it up once: <a href="../bhc/">Bombay HC</a> · <a href="../dhc/">Delhi HC</a>.</p>
+</section>
+
+<section class="card">
+<h2>Where courts have reached</h2>
+<p class="muted">From the shared board record, refreshed about every 5 minutes, so it can be up to 10 minutes behind the court. Your tracker on the court site is live; use this for a quick look.</p>
+<div id="watch"></div>
+<p id="empty" class="muted">Add a court room to see what it is on now.</p>
+<div class="row" style="margin-top:6px"><button class="btn pri" id="add-open" type="button">+ Add a court room</button><button class="btn" id="refresh" type="button">Refresh</button></div>
+
+<div id="add" class="hint hide">
+<div class="tabs"><button class="btn" type="button" data-c="bhc" aria-pressed="true">Bombay HC</button><button class="btn" type="button" data-c="dhc" aria-pressed="false">Delhi HC</button></div>
+<div id="bench-w"><label for="bench">Bench</label><select id="bench"><option value="B">Bombay</option><option value="A">Aurangabad</option><option value="N">Nagpur</option><option value="G">Goa</option><option value="K">Kolhapur</option></select></div>
+<label for="court">Court room</label><select id="court"><option value="">Loading…</option></select>
+<label for="item">My item number (optional)</label><input id="item" inputmode="text" autocomplete="off" placeholder="for example 23, or A12 for Delhi">
+<div class="row" style="margin-top:10px"><button class="btn pri" id="add-ok" type="button">Add</button><button class="btn" id="add-cancel" type="button">Cancel</button></div>
+<p class="muted" id="add-note"></p>
+</div>
+</section>
+
+<footer>BoardWatch by Adv. Virendrasinh V. Tapkir · not an official tool of the High Court · always confirm the position in court.<br><a href="../">BoardWatch home</a></footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var RAW='https://raw.githubusercontent.com/virenvtapkir-lgtm/court-board-trackers/live/';
+var KEY='boardwatchApp.v1';
+var BENCH={B:'Bombay',A:'Aurangabad',N:'Nagpur',G:'Goa',K:'Kolhapur'};
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/.test(ua);
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{w:[]}}catch(e){return {w:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();if(!Array.isArray(S.w))S.w=[];
+
+// India time
+function ist(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+  return {date:p.year+'-'+p.month+'-'+p.day,path:p.year+'/'+p.month+'/'+p.day,time:p.hour+':'+p.minute}}
+function tick(){$('clock').textContent=ist().time+' IST'}
+tick();setInterval(tick,20000);
+
+// install card
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone){$('install').hidden=false;$('inst-android').hidden=false;$('inst-other').hidden=true}});
+window.addEventListener('appinstalled',function(){$('install').hidden=true});
+$('inst-btn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install').hidden=true})});
+if(!standalone){$('install').hidden=false;if(isIOS)$('inst-ios').hidden=false;else $('inst-other').hidden=false}
+
+// run my tracker
+if(isIOS)$('run-ios').hidden=false;else $('run-android').hidden=false;
+function hookGo(id,url,name){var a=$(id);
+  if(isAndroid&&standalone){ // open in Chrome itself, where bookmarks work (not the in-app view)
+    a.href='intent://'+url.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+    a.removeAttribute('target');}
+  a.addEventListener('click',function(){if(!isIOS&&navigator.clipboard)navigator.clipboard.writeText(name).catch(function(){})});}
+hookGo('go-bhc','https://bombayhighcourt.gov.in/bhc/displayboard','BoardWatch BHC');
+hookGo('go-dhc','https://delhihighcourt.nic.in/','BoardWatch DHC');
+// long-press shortcuts on the home-screen icon: ?go=bhc / ?go=dhc
+var go=(location.search.match(/[?&]go=(bhc|dhc)\b/)||[])[1];
+if(go){history.replaceState(null,'',location.pathname);$('go-'+go).click()}
+
+// shared board record
+var cache={};
+function getJSON(path){return fetch(RAW+path+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function lastLine(txt){var ls=txt.trim().split('\n');for(var i=ls.length-1;i>=0;i--){try{return JSON.parse(ls[i])}catch(e){}}return null}
+function getDHC(){var d=ist(),url=RAW+'data/'+d.path+'/dhc.jsonl?t='+Math.floor(Date.now()/60000);
+  function full(){return fetch(url,{cache:'no-store'}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.text().then(lastLine)})}
+  return fetch(url,{cache:'no-store',headers:{Range:'bytes=-24000'}}).then(function(r){
+    if(r.status===404)return null;if(!r.ok)throw new Error(r.status);
+    return r.text().then(function(t){if(r.status===206)t=t.slice(t.indexOf('\n')+1);var j=lastLine(t);return j||full()})
+  }).catch(full).then(function(j){return j?{date:d.date,updated:j.t,rows:j.rows||[]}:{date:null,rows:[]}})}
+function source(c,b){var k=c==='bhc'?'bhc-'+b:'dhc';var now=Date.now();
+  if(cache[k]&&now-cache[k].at<60000)return Promise.resolve(cache[k].data);
+  var p=c==='bhc'?getJSON('progress/bhc-'+b+'.json'):getDHC();
+  return p.then(function(d){cache[k]={at:now,data:d};return d})}
+
+// item numbers: Bombay 901+ supplementary, 500s production, else regular; Delhi letter + number
+function grp(c,v){v=String(v).trim().toUpperCase();if(c==='dhc'){var m=v.match(/^([A-Z]*)\s*(\d+)/);return m?{g:m[1],n:+m[2],s:v}:null}
+  var n=parseInt(v,10);if(!(n>0))return null;return {g:n>=900?'S':n>=500?'P':'R',n:n,s:String(n)}}
+var GN={S:'the supplementary list',P:'the production board',R:'the regular list',A:'the A list',R_:'the R list'};
+function gname(c,g){if(c==='bhc')return GN[g];return g?('the '+g+' list'):'another list'}
+
+function viewBHC(w,d,box){
+  var ct=d&&d.courts&&d.courts[w.court];
+  if(!d||d.date!==ist().date||!ct){box.appendChild(el('div','muted',d&&d.date===ist().date?'This court room is not on today\u2019s board record yet.':'No board record for today yet. It starts when the court\u2019s board is up.'));return 'wait'}
+  var seq=ct.seq||[],last=seq[seq.length-1];
+  if(ct.coram)box.appendChild(el('div','muted',ct.coram));
+  if(!last){box.appendChild(el('div','muted','Nothing called yet.'));return 'wait'}
+  box.appendChild(el('div','now','Item '+last[1]));
+  box.appendChild(el('div','muted','on the board since '+last[0]+' · record of '+(d.updated||'?')));
+  var cls='';
+  if(w.item){var me=grp('bhc',w.item),cur=grp('bhc',last[1]),called=seq.filter(function(x){return String(x[1])===me.s});
+    var t;
+    if(cur&&me&&cur.n===me.n){t='Your item '+me.s+' is on now.';cls='on'}
+    else if(called.length){t='Your item '+me.s+' was on at '+called.map(function(x){return x[0]}).join(', ')+'.';cls='done'}
+    else if(cur&&me&&cur.g===me.g){var gap=me.n-cur.n;if(gap>0){t='Your item '+me.s+': '+gap+' to go on '+gname('bhc',me.g)+'.';if(gap<=5)cls='close'}else{t='Your item '+me.s+': the board has moved past it without showing it. Check in court.';cls='close'}}
+    else{var mine=seq.filter(function(x){var g=grp('bhc',x[1]);return g&&g.g===me.g}),ml=mine[mine.length-1];
+      t='Your item '+me.s+' is on '+gname('bhc',me.g)+'; the court is on '+gname('bhc',cur?cur.g:'R')+' now.';
+      if(ml){var g2=me.n-grp('bhc',ml[1]).n;t+=' It reached item '+ml[1]+' of your list at '+ml[0]+(g2>0?' ('+g2+' before yours).':'.')}}
+    box.appendChild(el('div','mine',t))}
+  (ct.kb||[]).length&&box.appendChild(el('div','muted','Kept back: '+ct.kb.join(', ')));
+  (ct.msgs||[]).slice(-2).forEach(function(m){box.appendChild(el('div','msg',m[0]+' \u00b7 '+m[1]))});
+  return cls}
+function viewDHC(w,d,box){
+  var r=null;(d.rows||[]).forEach(function(x){if(String(x.cr)===w.court)r=x});
+  if(!d.date||!r){box.appendChild(el('div','muted','No board record for today yet. It starts when the court\u2019s board is up.'));return 'wait'}
+  if(r.judges)box.appendChild(el('div','muted',r.judges.replace(/HON'BLE /g,'')));
+  var it=String(r.item||'');
+  if(it==='*'||it===''){box.appendChild(el('div','now','Not sitting'));box.appendChild(el('div','muted','record of '+d.updated));return 'done'}
+  if(it==='X'){box.appendChild(el('div','now','Board over'));box.appendChild(el('div','muted','record of '+d.updated));return 'done'}
+  box.appendChild(el('div','now','Item '+it));
+  if(r.case)box.appendChild(el('div','muted',r.case));
+  box.appendChild(el('div','muted','record of '+d.updated));
+  var cls='';
+  if(w.item){var me=grp('dhc',w.item),cur=grp('dhc',it),t;
+    if(!me)t='';
+    else if(cur&&cur.g===me.g&&cur.n===me.n){t='Your item '+me.s+' is on now.';cls='on'}
+    else if(cur&&cur.g===me.g){var gap=me.n-cur.n;if(gap>0){t='Your item '+me.s+': '+gap+' to go on the '+(me.g||'')+' list (courts in Delhi often go out of order).';if(gap<=5)cls='close'}else{t='Your item '+me.s+': the board is past it. It may have been passed over; check in court.';cls='close'}}
+    else t='Your item '+me.s+' is on '+gname('dhc',me.g)+'; the court is on '+gname('dhc',cur?cur.g:'')+' now.';
+    t&&box.appendChild(el('div','mine',t))}
+  return cls}
+
+function render(){
+  var root=$('watch');root.textContent='';$('empty').hidden=S.w.length>0;
+  S.w.forEach(function(w,i){
+    var card=el('div','w'),top=el('div','t'),box=el('div');
+    top.appendChild(el('b',null,(w.c==='bhc'?'Bombay HC \u00b7 '+BENCH[w.b]+' \u00b7 Court '+w.court:'Delhi HC \u00b7 Court '+w.court)));
+    var x=el('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Remove');x.addEventListener('click',function(){S.w.splice(i,1);save();render()});
+    top.appendChild(x);card.appendChild(top);card.appendChild(box);root.appendChild(card);
+    box.appendChild(el('div','muted','Loading\u2026'));
+    source(w.c,w.b).then(function(d){box.textContent='';var cls=w.c==='bhc'?viewBHC(w,d,box):viewDHC(w,d,box);if(cls&&cls!=='wait')card.classList.add(cls)})
+      .catch(function(){box.textContent='';box.appendChild(el('div','muted',navigator.onLine===false?'You are offline.':'Could not reach the board record. Try Refresh.'))});
+  })}
+
+// add form
+var addC='bhc';
+function fillCourts(){var sel=$('court');sel.textContent='';sel.appendChild(el('option',null,'Loading\u2026'));$('add-note').textContent='';
+  var b=$('bench').value;
+  source(addC,b).then(function(d){sel.textContent='';var list=[];
+    if(addC==='bhc'){if(d&&d.date===ist().date&&d.courts)Object.keys(d.courts).forEach(function(k){list.push([k,'Court '+k+(d.courts[k].coram?' \u00b7 '+d.courts[k].coram:'')])})}
+    else (d.rows||[]).forEach(function(r){if(r.cr)list.push([String(r.cr),'Court '+r.cr+(r.judges?' \u00b7 '+r.judges.replace(/HON'BLE (MR\.|MS\.|MRS\.|DR\.)? ?JUSTICE /g,''):'')])});
+    list.sort(function(a,b){return (parseInt(a[0].replace(/\D/g,''),10)||999)-(parseInt(b[0].replace(/\D/g,''),10)||999)||a[0].localeCompare(b[0])});
+    if(!list.length){$('add-note').textContent='No board record for today yet, so type the court room number instead.';var i=el('option',null,'Type it below');i.value='';sel.appendChild(i);swapToInput();return}
+    unswap();list.forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];sel.appendChild(op)})
+  }).catch(function(){$('add-note').textContent='Could not load the court list; type the court room number instead.';swapToInput()})}
+function swapToInput(){if($('court-in'))return;var i=document.createElement('input');i.id='court-in';i.placeholder='Court room, for example 17A';$('court').classList.add('hide');$('court').parentNode.insertBefore(i,$('court').nextSibling)}
+function unswap(){var i=$('court-in');if(i)i.remove();$('court').classList.remove('hide')}
+document.querySelectorAll('.tabs button').forEach(function(bt){bt.addEventListener('click',function(){addC=bt.getAttribute('data-c');
+  document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-pressed',String(o===bt))});$('bench-w').hidden=addC!=='bhc';fillCourts()})});
+$('bench').addEventListener('change',fillCourts);
+$('add-open').addEventListener('click',function(){$('add').classList.remove('hide');fillCourts()});
+$('add-cancel').addEventListener('click',function(){$('add').classList.add('hide')});
+$('add-ok').addEventListener('click',function(){var ci=$('court-in');var court=(ci?ci.value:$('court').value).trim().toUpperCase();
+  if(!court){$('add-note').textContent='Pick or type a court room.';return}
+  var item=$('item').value.trim();if(item&&!grp(addC,item)){$('add-note').textContent='That item number doesn\u2019t look right.';return}
+  S.w.push({c:addC,b:addC==='bhc'?$('bench').value:'',court:court,item:item});save();$('item').value='';$('add').classList.add('hide');render()});
+$('refresh').addEventListener('click',function(){cache={};render()});
+
+render();
+setInterval(function(){if(document.visibilityState==='visible'&&S.w.length){cache={};render()}},120000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.w.length)render()});
+})();
+</script>
+</body>
+</html>

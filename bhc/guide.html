@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoardWatch · Bombay HC · quick guide</title>
+<meta name="description" content="Set up and use the Bombay High Court board tracker in two minutes, on a computer or a phone.">
+<meta property="og:title" content="BoardWatch · Bombay HC · quick guide">
+<meta property="og:description" content="Set up and use the Bombay High Court board tracker in two minutes, on a computer or a phone.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f3ef;color:#1c1c1a;line-height:1.6;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 8px;padding-top:14px;border-top:1px solid #dedbd2}
+a{color:#1f5fa8}
+code{background:#e9e6dd;border-radius:4px;padding:1px 5px;font-size:.92em;word-break:break-word}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid #dedbd2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#efede6}
+.top{font-size:14px;color:#5b5a55;margin:0 0 18px}
+.btn{display:inline-block;background:#1c1c1a;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;margin:4px 8px 4px 0;font-size:15px}
+li{margin:4px 0}
+footer{margin-top:36px;font-size:13px;color:#5b5a55}
+@media (max-width:560px){body{font-size:16px} h1{font-size:23px} table{font-size:14px}}
+</style>
+<style id="design-refresh">
+:root{--ink:#1f1b17;--ink2:#4a433c;--ink3:#7a7168;--line:#e7e1d8;--paper:#F6F3EE;--burg:#7A1F2B;--burg2:#5c1720;--rose:#D0566A;--brown:#8a5a2b;--blue:#1f4e8c;--green:#2e6b4f;--esp:#1B2A41;
+--sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,Cambria,"Times New Roman",serif}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;border-top:0}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--burg) 0 25%,var(--brown) 25% 50%,var(--blue) 50% 75%,var(--green) 75%)}
+.wrap{padding-top:34px}
+h1{font-family:var(--serif);color:var(--esp);font-weight:600;font-size:34px;line-height:1.2;letter-spacing:0;margin-bottom:10px}
+h1.brand::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;vertical-align:-.06em;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4=") center/contain no-repeat}
+h2{font-family:var(--serif);color:var(--ink);font-weight:600;font-size:22px;border-top-color:var(--line)}
+h3{font-family:var(--serif);color:var(--ink)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--burg)}
+.by,.top,.small,.hint,.lede{color:var(--ink2)}.lede{font-size:18px}
+.top a{font-weight:600}
+.card,.lic{border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(31,27,23,.05),0 8px 20px rgba(31,27,23,.05);background:#fff}
+.card{border-top:4px solid var(--brown)}.card:nth-of-type(4n+2){border-top-color:var(--blue)}.card:nth-of-type(4n+3){border-top-color:var(--green)}.card:nth-of-type(4n){border-top-color:var(--burg)}
+.card h2{border:0;padding:0;margin-top:0;font-size:21px}
+.bm{background:var(--burg);border-radius:999px;padding:13px 24px;box-shadow:0 6px 16px rgba(122,31,43,.3);font-size:16px;font-weight:600}
+.bm:hover{background:var(--burg2)}
+.btn{background:var(--esp);border-radius:999px;padding:10px 20px;font-weight:600;box-shadow:0 2px 6px rgba(27,42,65,.2)}
+.btn:hover{background:var(--burg);color:#fff}
+.btn:first-child{background:var(--burg)}.btn:first-child:hover{background:var(--burg2)}
+.btn:not(:first-child){background:#fff;color:var(--ink);border:1px solid #d8d0c4;box-shadow:none}.btn:not(:first-child):hover{border-color:var(--blue);color:var(--blue)}
+button{font-family:var(--sans);border-color:#d8d0c4;border-radius:999px;min-height:40px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+code,pre{background:#efe9e0}
+table{border-radius:10px;overflow:hidden}th{background:#efe9e0;font-weight:600}th,td{border-color:var(--line)}
+strong,b{color:inherit}
+footer{color:var(--ink3);border-top:1px solid var(--line);padding-top:14px}
+input,textarea,select{border-color:#d8d0c4!important;border-radius:10px!important}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(31,78,140,.25);outline-offset:1px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:24px 14px 48px}h1{font-size:28px}h2{font-size:20px}.card{padding:16px}.bm{display:block;text-align:center}.btn{display:block;text-align:center;margin:8px 0}}
+</style>
+<style id="bw-logo">h1.brand.has-logo::before{display:none!important}</style>
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjMuNSIgZmlsbD0iIzFCMkE0MSIvPjxyZWN0IHg9IjMuMjUiIHk9IjIuNSIgd2lkdGg9IjIiIGhlaWdodD0iMTEiIHJ4PSIwLjUiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNNi4yNSAyLjUgSDkgQTIuNSAyLjUgMCAwIDEgOSA3LjUgSDYuMjUgWiIgZmlsbD0iI0Y2RjNFRSIvPjxwYXRoIGQ9Ik02LjI1IDguNSBIMTAuMjUgQTIuNSAyLjUgMCAwIDEgMTAuMjUgMTMuNSBINi4yNSBaIiBmaWxsPSIjRDk2NjdBIi8+PC9zdmc+Cg==">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJvYXJkV2F0Y2giPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMUIyQTQxIi8+PHJlY3QgeD0iMTUuOTMiIHk9IjEzLjczIiB3aWR0aD0iNS44OCIgaGVpZ2h0PSIzNi41NCIgcng9IjEuMjYiIGZpbGw9IiNGNkYzRUUiLz48cGF0aCBkPSJNMjMuOTEgMTMuNzMgSDM2Ljk0IEE4LjYxIDguNjEgMCAwIDEgNDUuNDggMjEuMjkgSDIzLjkxIFoiIGZpbGw9IiM0QTU4NzAiLz48cGF0aCBkPSJNMjMuOTEgMjMuMzkgSDQ1LjQ4IEE4LjYxIDguNjEgMCAwIDEgMzYuOTQgMzAuOTUgSDIzLjkxIFoiIGZpbGw9IiM4RTlBQUQiLz48cGF0aCBkPSJNMjMuOTEgMzMuMDUgSDM5LjQ1IEE4LjYxIDguNjEgMCAwIDEgNDguMDAgNDAuNjEgSDIzLjkxIFoiIGZpbGw9IiNEOTY2N0EiLz48cGF0aCBkPSJNMjMuOTEgNDIuNzEgSDQ4LjAwIEE4LjYxIDguNjEgMCAwIDEgMzkuNDUgNTAuMjcgSDIzLjkxIFoiIGZpbGw9IiNGNkYzRUUiLz48L3N2Zz4K">
+<link rel="apple-touch-icon" href="https://board-watch.github.io/icon-180.png">
+<meta property="og:image" content="https://board-watch.github.io/icon-512.png">
+<!-- PWA:START -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1B2A41">
+<meta name="application-name" content="BoardWatch">
+<meta name="apple-mobile-web-app-title" content="BoardWatch">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})})</script>
+<!-- PWA:END -->
+</head>
+<body><div class="wrap">
+<p class="top"><a href="index.html">Install</a> · <a href="guide.html">Quick guide</a> · <a href="note.html">Full note</a> · <a href="../">BoardWatch home</a></p>
+<h1>BoardWatch · Bombay HC: quick guide</h1>
+<p>17 December 2026</p>
+<p>BoardWatch watches the Bombay High Court display board for your matters at all five benches (Bombay, Aurangabad, Nagpur, Goa and Kolhapur). It tells you how many items are left before yours, around what time you are likely to be reached, and alerts you as your item gets close. Version 1.5, created by <strong>Adv. Virendrasinh V. Tapkir</strong>, preview for testing.</p>
+<h2>1. Set it up once</h2>
+<ol>
+<li>Open the <a href="index.html">install page</a> in Chrome on your computer.</li>
+<li>Drag the <strong>BoardWatch BHC</strong> button to your bookmarks bar. Press Ctrl+Shift+B (⌘+Shift+B on a Mac) if you can’t see the bar.</li>
+<li>That’s it. The bookmark updates itself: each click loads the latest version, so you never add it again.</li>
+</ol>
+<p><strong>Had a BHC Tracker bookmark before 17 December 2026?</strong> Replace it once with the new one (drag the new button over, or paste the new code into your old bookmark). After that, updates come by themselves.</p>
+<p><strong>On a phone:</strong> follow the <a href="index.html#phone">step-by-step setup for Android and iPhone</a> on the install page (about 2 minutes, once). Then, on a court day, open bombayhighcourt.gov.in, type <strong>BoardWatch BHC</strong> in the address bar and tap the bookmark. Keep the screen on: phones pause pages in the background.</p>
+<h2>2. Use it on a court day</h2>
+<ol>
+<li>Open any page of <strong>bombayhighcourt.gov.in</strong> and click the <strong>BoardWatch BHC</strong> bookmark.</li>
+<li>Pick your <strong>Bench</strong>.</li>
+<li>Type your matters, one per line: the judge’s name and your item number. Click <strong>Save and track</strong>.</li>
+<li>Keep the tab open. Turn on <strong>Sound</strong> and <strong>Desktop alerts</strong> if you’ll be in another tab or court.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Milind Jadhav 70</code></td>
+<td>Item 70 before Milind Jadhav J. Any part of the name works, and spelling slips are fine</td>
+</tr>
+<tr>
+<td><code>Pooniwalla 27 \| Gaikwad CRA</code></td>
+<td>Anything after | is your own note</td>
+</tr>
+<tr>
+<td><code>Jadhav 70 @ Dige</code></td>
+<td>Another judge is taking Jadhav J’s board today</td>
+</tr>
+<tr>
+<td><code>Kolhapur: Brahme 15</code></td>
+<td>A matter at another bench. Start the line with the bench name and a colon</td>
+</tr>
+<tr>
+<td><code>Nagpur: Kilor 111</code></td>
+<td>One tab can track several benches at once</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tracker fetches the day’s cause lists by itself. If it says it can’t, open <strong>Causelist → PDF Causelist</strong> for that bench, search today’s date, and click the bookmark on that page.</p>
+<h2>3. What it shows</h2>
+<ul>
+<li><strong>Items left</strong> before yours, also in the tab title (e.g. <code>34:12 · 25A:4</code>).</li>
+<li><strong>Likely time</strong> you’ll be reached, and the <strong>chance of being reached today</strong>. It uses the sections ahead of you, the court’s pace today, the sitting time left and when that judge usually rises. Court hours default to 11:00–5:00 (lunch 2–3) at the principal seat and 10:30–4:30 (lunch 1:30–2:30) at the other benches; change them for a bench under <strong>Edit matters</strong>.</li>
+<li><strong>What the court is on now:</strong> the regular board, a <strong>kept-back</strong> item, an item <strong>out of turn</strong>, the <strong>production board</strong> (501 onwards, from 3 PM by default) or the <strong>supplementary board</strong> (901 onwards). Out-of-turn items don’t make your matter look passed.</li>
+<li><strong>Fixed-time matters</strong> (e.g. “AT 4.00 P.M.” in the cause list): whether each one has been taken up, is due, or is running late. If your own matter is fixed, the card counts down to its time.</li>
+<li><strong>Court messages</strong> for your courts, read for discharges (“rest of the board discharged”) and sitting times, plus the notes at the top of the cause list.</li>
+<li>The <strong>matters ahead of yours</strong>, with case numbers and parties.</li>
+</ul>
+<p><strong>Tell it what’s happening in court.</strong> Open <strong>Report from court</strong> on a card and tap what you see: judge has risen, short break, taking kept-back matters, board discharged, not sitting, sitting late, or out of turn. You can also type a note. Your counts and the likely time change at once. Tick the box if you also want to send the report to the author. Only the court, the judge and what you report are sent.</p>
+<p>It is not an official tool. Always confirm the position in court.</p>
+<h2>4. Tell me what’s wrong</h2>
+<p>Use the <strong>Feedback</strong> box at the bottom of the <a href="index.html">install page</a>. Only the author reads it. No sign-in is needed.</p>
+<p>© 2026 Adv. Virendrasinh V. Tapkir. All rights reserved. Shared with colleagues for testing, for tracking your own matters only. Runs in your own browser; your matters are never sent anywhere.</p>
+<footer>Not an official tool of the High Court. Always confirm the position in court.</footer>
+</div></body>
+</html>
