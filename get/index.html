@@ -73,7 +73,6 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 <section class="card" data-p="android" hidden>
   <h2>Android</h2>
   <p class="sub">Uses the free Firefox browser. About 1 minute. The buttons below open Firefox for you.</p>
-  <div class="soon" data-when="amo-pending">The Firefox add-on is waiting for approval. Until then, use these steps, which work today.</div>
   <ol class="steps" data-when="amo-live">
     <li><b>Add BoardWatch to Firefox.</b> This opens Firefox (or installs it from the Play Store first).
       <a class="go" data-k="amo" href="#">Add BoardWatch</a>
@@ -120,14 +119,17 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 <!-- LAPTOP -->
 <section class="card" data-p="laptop" hidden>
   <h2>Laptop</h2>
-  <p class="sub">Microsoft Edge or Firefox. One click.</p>
-  <div class="soon" data-when="amo-pending">The add-ons are waiting for store approval. Until then, use the bookmark below.</div>
-  <div class="row">
-    <a class="go" data-k="edge" data-when="edge-live" href="#">Add to Microsoft Edge</a>
-    <a class="go" data-k="amo-desk" data-when="amo-live" href="#">Add to Firefox</a>
-  </div>
-  <p class="note">Then open your court's board. BoardWatch starts by itself.</p>
-  <p class="note"><b>Chrome:</b> use the bookmark: open the <a href="../">home page</a> and drag the <b>BoardWatch</b> button to your bookmarks bar.</p>
+  <p class="sub">Firefox: about 1 minute. Edge or Chrome: use the bookmark (below).</p>
+  <ol class="steps">
+    <li><b>Add the free Violentmonkey helper</b> to Firefox.
+      <a class="go alt" href="https://addons.mozilla.org/firefox/addon/violentmonkey/" rel="noopener">Add Violentmonkey</a></li>
+    <li><b>Install BoardWatch:</b>
+      <a class="go" href="https://board-watch.github.io/boardwatch.user.js">Install BoardWatch</a>
+      <p class="note">Violentmonkey shows the script: click <kbd>Install</kbd>.</p></li>
+    <li><b>Open your court's board.</b> BoardWatch starts by itself.
+      <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a></div></li>
+  </ol>
+  <p class="note"><b>Edge or Chrome:</b> open the <a href="../">home page</a> and drag the <b>BoardWatch</b> button to your bookmarks bar, then click it on the court board.</p>
 </section>
 
 <details>
@@ -136,7 +138,7 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 </details>
 <details>
   <summary>How updates reach you</summary>
-  <p>iPhone and Violentmonkey: BoardWatch fetches the newest tracker by itself (checked every 10 minutes). Firefox and Edge add-on: the store updates it for you, usually within a day or two of a new version.</p>
+  <p>BoardWatch fetches the newest tracker by itself (checked every 10 minutes), so there is nothing to update.</p>
 </details>
 
 <footer>© 2026 Adv. Virendrasinh V. Tapkir. Not an official tool of any court. Always confirm the position in court.</footer>
@@ -166,7 +168,6 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
   });
   var state = { 'amo-live': AMO_LIVE, 'amo-pending': !AMO_LIVE, 'edge-live': EDGE_LIVE };
   document.querySelectorAll('[data-when]').forEach(function (e) { e.hidden = !state[e.dataset.when]; });
-  document.querySelectorAll('[data-p=laptop] .soon').forEach(function (e) { e.hidden = AMO_LIVE || EDGE_LIVE; });
   var tabs = document.querySelectorAll('.tabs button');
   function show(t) {
     tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t); });
