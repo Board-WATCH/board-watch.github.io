@@ -322,5 +322,109 @@ Jasmeet Singh R5</pre>
     }));
   })();
 </script>
+<!-- SETUP-HELP:START -->
+<style>
+.bwh-demo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+.bwh-win{position:relative;width:230px;height:92px;border:1px solid #d8d0c4;border-radius:10px;background:#fff;overflow:hidden;flex:none}
+.bwh-tabs{height:14px;background:#e9e3d9}
+.bwh-addr{margin:5px 8px;height:12px;border-radius:6px;background:#f1ede6}
+.bwh-bar{margin:0 6px;height:18px;border-radius:4px;background:#f6f3ee;border:1px dashed #b9b0a3;font:10px/18px system-ui,sans-serif;color:#8a857c;padding-left:6px;animation:bwhBar 4s infinite}
+.bwh-pill{position:absolute;left:58px;top:64px;font:600 10px/1 system-ui,sans-serif;color:#fff;background:#7a1f2b;border-radius:999px;padding:5px 9px;animation:bwhPill 4s infinite}
+.bwh-cur{position:absolute;left:96px;top:72px;width:14px;height:14px;animation:bwhCur 4s infinite}
+@keyframes bwhPill{0%,15%{left:58px;top:64px;opacity:1}55%,80%{left:14px;top:37px;opacity:1}81%,100%{left:58px;top:64px;opacity:0}}
+@keyframes bwhCur{0%,15%{left:96px;top:72px}55%,80%{left:52px;top:45px}81%,100%{left:96px;top:72px;opacity:0}}
+@keyframes bwhBar{0%,50%{border-color:#b9b0a3;background:#f6f3ee}56%,80%{border-color:#7a1f2b;background:#fbeef0}}
+@media (prefers-reduced-motion:reduce){.bwh-pill,.bwh-cur,.bwh-bar{animation:none}.bwh-pill{left:14px;top:37px}.bwh-cur{display:none}}
+.bwh-warn{font-size:14px;margin:4px 0 8px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0dca8}
+.bwh-nudge{font-size:14px;margin:8px 0;padding:10px 12px;border-radius:10px;background:#fbeef0;border:1px solid #e9b9c1}
+.bwh-shake{animation:bwhShake .5s}
+@keyframes bwhShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#bwh-fix{position:relative;margin:0 0 18px;padding:16px 18px;border-radius:14px;background:#1B2A41;color:#F6F3EE;font-size:15px;line-height:1.5;box-shadow:0 8px 24px rgba(27,42,65,.25)}
+#bwh-fix h2{color:#fff;margin:0 0 6px;font-size:19px}
+#bwh-fix ol{margin:8px 0;padding-left:22px}#bwh-fix li{margin:0 0 6px}
+#bwh-fix code{background:rgba(255,255,255,.12);color:#fff;padding:1px 5px;border-radius:4px}
+#bwh-fix button{background:#D9667A;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;min-height:36px}
+#bwh-fix .bwh-ok{margin-left:8px;font-weight:600}
+#bwh-fix .bwh-links{margin-top:10px;font-size:13px}
+#bwh-fix .bwh-links a{color:#F6F3EE;text-decoration:underline;cursor:pointer;margin-right:16px}
+</style>
+<script>window.__bwh={"id": "bm", "name": "BoardWatch DHC", "site": "https://delhihighcourt.nic.in/", "where": "the Delhi High Court site"};
+(() => {
+  const C = window.__bwh, btn = document.getElementById(C.id);
+  if (!btn) return;
+  const code = btn.getAttribute('href');
+  const mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent);
+  const row = btn.closest('.row') || btn.parentElement;
+  const oldHint = document.getElementById('dh'); if (oldHint) oldHint.style.display = 'none';  // replaced by the nudge below
+  const copy = async el => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } t.remove();
+    }
+    el.textContent = ok ? 'Copied.' : 'Copy failed: use the Copy bookmark code button further down.';
+  };
+  const court = C.site ? ' Then open <b>' + C.where + '</b> and click it there.' : ' Then open ' + C.where + ' and click it there.';
+
+  // 1. Picture of the drag + warning (laptops only; phones have their own steps).
+  if (!mobile) {
+    const d = document.createElement('div'); d.className = 'bwh-demo';
+    d.innerHTML = '<div class="bwh-win" aria-hidden="true"><div class="bwh-tabs"></div><div class="bwh-addr"></div>' +
+      '<div class="bwh-bar">bookmarks bar</div><span class="bwh-pill">' + C.name + '</span>' +
+      '<svg class="bwh-cur" viewBox="0 0 14 14"><path d="M1 1l11 5-5 1.5L5.5 13z" fill="#1B2A41" stroke="#fff" stroke-width="1"/></svg></div>' +
+      '<div class="small" style="max-width:340px"><b>Press and hold</b> the button, <b>drag it up</b> onto the bookmarks bar just under the address bar, and let go there.' + court + '</div>';
+    const w = document.createElement('p'); w.className = 'bwh-warn';
+    w.innerHTML = '<b>Don\'t use the star ☆ or Ctrl+D.</b> That saves this web page, not the tracker, and clicking it later just opens this page again.';
+    row.after(d); d.after(w);
+  }
+
+  // 2. Clicking the button here does nothing useful: explain instead of running it.
+  let nudge;
+  btn.addEventListener('click', ev => {
+    ev.preventDefault();
+    if (mobile) {
+      const p = document.getElementById('phone');
+      if (p) { p.scrollIntoView({ behavior: 'smooth' }); return; }
+      location.href = 'get/'; return;  // home page: phones use the app route
+    }
+    if (!nudge) {
+      nudge = document.createElement('p'); nudge.className = 'bwh-nudge'; nudge.setAttribute('role', 'status');
+      nudge.innerHTML = '<b>Not a click: a drag.</b> Hold the mouse button down on <b>' + C.name + '</b>, move it up onto your bookmarks bar, and let go.' +
+        ' No bookmarks bar? Press <code>Ctrl+Shift+B</code> (<code>⌘+Shift+B</code> on a Mac) first.' + court;
+      row.after(nudge);
+    }
+    btn.classList.remove('bwh-shake'); void btn.offsetWidth; btn.classList.add('bwh-shake');
+  });
+
+  // 3. Rescue a bookmark of this page saved by mistake.
+  const OK = 'bwPageBookmarkOk';
+  let fine = false; try { fine = !!localStorage.getItem(OK); } catch (e) { /* storage blocked */ }
+  const q = new URLSearchParams(location.search);
+  if (q.has('bookmarked') && !document.referrer && !fine) {
+    const b = document.createElement('div'); b.id = 'bwh-fix'; b.setAttribute('role', 'alert');
+    const edit = mobile
+      ? '<li>Open your bookmarks, find this bookmark and choose <b>Edit</b> (Chrome: <b>⋮</b> next to it → Edit; iPhone Safari: Bookmarks → <b>Edit</b> → tap it).</li>' +
+        '<li>Delete everything in the address (URL) box and <b>paste</b>. Check it starts with <code>javascript:</code>. Save.</li>'
+      : '<li><b>Right-click</b> this bookmark on your bookmarks bar and choose <b>Edit</b>.</li>' +
+        '<li>Click in the <b>URL</b> box, press <code>Ctrl+A</code> then <code>Ctrl+V</code> (<code>⌘+A</code>, <code>⌘+V</code> on a Mac), and click <b>Save</b>.</li>';
+    b.innerHTML = '<h2>This bookmark opens this page, not the tracker</h2>' +
+      '<div>You opened BoardWatch from a bookmark that saved this web page. Fix that same bookmark in 30 seconds:</div>' +
+      '<ol><li><button type="button" id="bwh-copy">Copy tracker code</button><span class="bwh-ok" role="status"></span></li>' + edit +
+      '<li>Name it <b>' + C.name + '</b>.' + (C.site ? ' Open <b>' + C.where + '</b> and tap or click it there.' : ' Open a court display board and tap or click it there.') + '</li></ol>' +
+      '<div class="bwh-links"><a id="bwh-keep">I saved this page on purpose</a><a id="bwh-x">Close</a></div>';
+    const wrap = document.querySelector('.wrap') || document.body;
+    const h1 = wrap.querySelector('h1');
+    if (h1) h1.before(b); else wrap.prepend(b);
+    b.querySelector('#bwh-copy').onclick = () => copy(b.querySelector('.bwh-ok'));
+    b.querySelector('#bwh-x').onclick = () => b.remove();
+    b.querySelector('#bwh-keep').onclick = () => { try { localStorage.setItem(OK, '1'); } catch (e) { /* ignore */ } b.remove(); };
+  }
+  // Keep the marker in this page's address, so a page bookmark made from here carries it.
+  if (!q.has('bookmarked')) {
+    try { q.set('bookmarked', ''); history.replaceState(history.state, '', location.pathname + '?' + q.toString().replace(/=(&|$)/, '$1') + location.hash); } catch (e) { /* ignore */ }
+  }
+})();
+</script>
+<!-- SETUP-HELP:END -->
 </body>
 </html>
