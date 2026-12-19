@@ -20,6 +20,8 @@
   ],
   "shortcuts": [
     {"name": "Open Bombay HC board", "short_name": "Bombay HC", "url": "./app/?go=bhc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-    {"name": "Open Delhi HC board", "short_name": "Delhi HC", "url": "./app/?go=dhc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+    {"name": "Open Delhi HC board", "short_name": "Delhi HC", "url": "./app/?go=dhc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Open Karnataka HC board", "short_name": "Karnataka HC", "url": "./app/?go=khc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Open Supreme Court board", "short_name": "Supreme Court", "url": "./app/?go=sc", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
   ]
 }
