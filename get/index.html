@@ -73,6 +73,7 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 <section class="card" data-p="android" hidden>
   <h2>Android</h2>
   <p class="sub">Uses Chrome, which your phone already has. Under a minute.</p>
+  <div class="soon" style="display:block"><b>Karnataka HC or Supreme Court?</b> The app covers Bombay and Delhi for now. For Karnataka (Bengaluru, Dharwad, Kalaburagi) and the Supreme Court, use the BoardWatch bookmark instead: set it up once from the <a href="../khc/">Karnataka HC page</a> or the <a href="../sc/">Supreme Court page</a> (open <b>On a phone</b> there), then tap it on the court's site.</div>
   <ol class="steps">
     <li><b>Add BoardWatch to your home screen.</b>
       <a class="go" id="add-android" href="#">Add to home screen</a>
@@ -85,6 +86,7 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
 <section class="card" data-p="iphone" hidden>
   <h2>iPhone</h2>
   <p class="sub">Uses Safari. Under a minute.</p>
+  <div class="soon" style="display:block"><b>Karnataka HC or Supreme Court?</b> The app covers Bombay and Delhi for now. For Karnataka (Bengaluru, Dharwad, Kalaburagi) and the Supreme Court, use the BoardWatch bookmark instead: set it up once from the <a href="../khc/">Karnataka HC page</a> or the <a href="../sc/">Supreme Court page</a> (open <b>On a phone</b> there), then tap it on the court's site.</div>
   <div class="soon" id="ios-inapp" hidden>Opened from WhatsApp? Tap <kbd>•••</kbd> or the compass icon and choose <b>Open in Safari</b> first.</div>
   <ol class="steps">
     <li><b>Open BoardWatch in Safari.</b>
@@ -104,21 +106,21 @@ footer{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var
     <li><b>Show your bookmarks bar</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>, or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on a Mac).</li>
     <li><b>Drag the BoardWatch button</b> from the <a href="../">home page</a> onto the bar.</li>
     <li><b>Open your court's board and click BoardWatch.</b>
-      <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a></div></li>
+      <div class="row"><a class="go alt" data-board="bhc" href="#">Bombay HC</a><a class="go alt" data-board="dhc" href="#">Delhi HC</a><a class="go alt" data-board="sc" href="#">Supreme Court</a><a class="go alt" data-board="khc" href="#">Karnataka HC</a></div></li>
   </ol>
   <p class="note">You can also use the <a href="../app/">BoardWatch app</a> in your browser.</p>
 </section>
 
 <details>
   <summary>Want the live court board itself on your phone?</summary>
-  <p>The app can be a few minutes behind the board. For the live board, use the BoardWatch bookmark: set it up once from the <a href="../bhc/">Bombay HC</a>, <a href="../dhc/">Delhi HC</a> or <a href="../sc/">Supreme Court</a> page (steps for Android and iPhone are there), then tap it on the court's board.</p>
+  <p>The app can be a few minutes behind the board. For the live board, use the BoardWatch bookmark: set it up once from the <a href="../bhc/">Bombay HC</a>, <a href="../dhc/">Delhi HC</a> or <a href="../sc/">Supreme Court</a> or <a href="../khc/">Karnataka HC</a> page (steps for Android and iPhone are there), then tap it on the court's board.</p>
 </details>
 
 <footer>© 2026 Adv. Virendrasinh V. Tapkir. Not an official tool of any court. Always confirm the position in court.</footer>
 </div>
 <script>
 (function () {
-  var BOARDS = { bhc: 'https://bombayhighcourt.gov.in/bhc/displayboard', dhc: 'https://delhihighcourt.nic.in/app/physical-display-board', sc: 'https://cdb.sci.gov.in/' };
+  var BOARDS = { bhc: 'https://bombayhighcourt.gov.in/bhc/displayboard', dhc: 'https://delhihighcourt.nic.in/app/physical-display-board', sc: 'https://cdb.sci.gov.in/', khc: 'https://judiciary.karnataka.gov.in/display_board_bench.php' };
   var APP = 'https://board-watch.github.io/app/';
   var ua = navigator.userAgent;
   var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
