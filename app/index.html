@@ -339,11 +339,17 @@ function renderSit(){var box=$('sit'),today=ist().date;
       var t=st==='closed'?(why?' '+why.replace(/\.?$/,'.'):''):st==='vacation'?(/vacation bench/i.test(why)?'':' Only vacation benches sit.'):' '+why;
       if(c.next)t+=' Next regular sitting day: '+fmtDay(c.next)+'.';
       n.appendChild(document.createTextNode(t));box.appendChild(n)})
+    // each card: the time on its court room's cause lists today
+    Array.prototype.forEach.call(document.querySelectorAll('#watch .w[data-k]'),function(card){var c=d.courts[card.getAttribute('data-k')],cr=card.getAttribute('data-cr');
+      var old=card.querySelector('.rt');if(old)old.remove();var r=c&&c.rooms&&c.rooms[today]&&c.rooms[today][cr];if(!r||!r.lists)return;
+      var t=function(x){var h=+x.slice(0,2),m=x.slice(3);return (h%12||12)+':'+m+(h<12?' AM':' PM')};
+      var ls=Object.keys(r.lists).sort(function(a,b){return r.lists[a]<r.lists[b]?-1:1}).map(function(l){return l.replace(/^Daily /,'')+' at '+t(r.lists[l])});
+      var n=el('div','muted rt','Today\u2019s cause lists for Court '+cr+': '+ls.join(', ')+'.');card.appendChild(n)});
   }).catch(function(){})}
 function render(){
   var root=$('watch');root.textContent='';$('empty').hidden=S.w.length>0;
   S.w.forEach(function(w,i){
-    var card=el('div','w'),top=el('div','t'),box=el('div');
+    var card=el('div','w'),top=el('div','t'),box=el('div');card.setAttribute('data-k',w.c==='bhc'?'bhc-'+w.b:'dhc');card.setAttribute('data-cr',String(w.court||'').toUpperCase());
     var where=w.court?'Court '+w.court:(w.j?w.j+' J':'Court ?');
     var ttl=el('b',null,(w.c==='bhc'?'Bombay HC \u00b7 '+BENCH[w.b]+' \u00b7 '+where:'Delhi HC \u00b7 '+where));top.appendChild(ttl);
     var x=el('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Remove');x.addEventListener('click',function(){S.w.splice(i,1);save();render();syncAlerts()});
