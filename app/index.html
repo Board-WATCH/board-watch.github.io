@@ -51,8 +51,8 @@ label{display:block;font-size:14px;color:var(--ink2);margin:8px 0 2px}
 .w .mine{font-weight:600;margin-top:4px}
 .w .x{background:none;border:0;color:var(--ink3);font-size:20px;cursor:pointer;padding:0 4px;min-height:0}
 .msg{font-size:13px;color:var(--burg);margin-top:4px}
-.tabs{display:flex;gap:6px;margin-bottom:8px}
-.tabs button{flex:1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tabs button{flex:1 1 40%}
 .tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .hide{display:none!important}
 .al{margin:12px 0 4px;padding:12px;border-radius:12px;background:#eef2f7;border:1px solid #d5dde8}
@@ -100,9 +100,10 @@ a{color:var(--blue)}
 <div class="row" style="margin-top:6px"><button class="btn pri" id="add-open" type="button">+ Add a matter</button><button class="btn" id="refresh" type="button">Refresh</button></div>
 
 <div id="add" class="hint hide">
-<div class="tabs"><button class="btn" type="button" data-c="bhc" aria-pressed="true">Bombay HC</button><button class="btn" type="button" data-c="dhc" aria-pressed="false">Delhi HC</button></div>
-<div id="bench-w"><label for="bench">Bench</label><select id="bench"><option value="B">Bombay</option><option value="A">Aurangabad</option><option value="N">Nagpur</option><option value="G">Goa</option><option value="K">Kolhapur</option></select></div>
+<div class="tabs"><button class="btn" type="button" data-c="bhc" aria-pressed="true">Bombay HC</button><button class="btn" type="button" data-c="dhc" aria-pressed="false">Delhi HC</button><button class="btn" type="button" data-c="khc" aria-pressed="false">Karnataka HC</button><button class="btn" type="button" data-c="sc" aria-pressed="false">Supreme Court</button></div>
+<div id="bench-w"><label for="bench">Bench</label><select id="bench" data-c="bhc"><option value="B">Bombay</option><option value="A">Aurangabad</option><option value="N">Nagpur</option><option value="G">Goa</option><option value="K">Kolhapur</option></select></div>
 <label for="court">Court room</label><select id="court"><option value="">Loading…</option></select>
+<div id="list-w" hidden><label for="list">Cause list number (List No. on the board)</label><input id="list" inputmode="numeric" autocomplete="off" value="1"></div>
 <label for="item">My item number (for alerts)</label><input id="item" inputmode="text" autocomplete="off" placeholder="for example 23, or A12 for Delhi">
 <div class="row" style="margin-top:10px"><button class="btn pri" id="add-ok" type="button">Add</button><button class="btn" id="add-cancel" type="button">Cancel</button></div>
 <p class="muted" id="add-note"></p>
@@ -115,15 +116,16 @@ a{color:var(--blue)}
 <div class="row" style="margin-top:10px">
 <a class="big" id="go-bhc" href="https://bombayhighcourt.gov.in/bhc/displayboard" target="_blank" rel="noopener">Bombay HC<small>opens the board</small></a>
 <a class="big alt" id="go-dhc" href="https://delhihighcourt.nic.in/" target="_blank" rel="noopener">Delhi HC<small>opens the board</small></a>
+<a class="big alt" id="go-khc" href="https://judiciary.karnataka.gov.in/display_board_bench.php" target="_blank" rel="noopener">Karnataka HC<small>opens the board</small></a>
+<a class="big" id="go-sc" href="https://cdb.sci.gov.in/" target="_blank" rel="noopener">Supreme Court<small>opens the board</small></a>
 </div>
-<div class="hint" id="run-android" hidden><b>Then:</b> tap the address bar, type <b>BoardWatch BHC</b> (or <b>DHC</b>) and tap the line with the star ☆. We copy the name for you, so you can also just paste it.</div>
-<div class="hint" id="run-ios" hidden><b>Then:</b> if the court page opens inside this app, tap the Safari compass at the bottom right to move it to Safari. Tap <b>Bookmarks</b> (the open book) and tap <b>BoardWatch BHC</b> (or <b>DHC</b>).</div>
-<p class="muted" style="margin-top:8px">No bookmark yet? Set it up once: <a href="../bhc/">Bombay HC</a> · <a href="../dhc/">Delhi HC</a>.</p>
-<p class="muted" style="margin-top:8px">Karnataka HC and the Supreme Court aren't in this app yet. Use the BoardWatch bookmark there: set it up from the <a href="../khc/">Karnataka HC</a> or <a href="../sc/">Supreme Court</a> page.</p>
+<div class="hint" id="run-android" hidden><b>Then:</b> tap the address bar, type <b>BoardWatch</b> (your BHC, DHC or combined bookmark) and tap the line with the star ☆. We copy the name for you, so you can also just paste it.</div>
+<div class="hint" id="run-ios" hidden><b>Then:</b> if the court page opens inside this app, tap the Safari compass at the bottom right to move it to Safari. Tap <b>Bookmarks</b> (the open book) and tap <b>BoardWatch</b> (or <b>BoardWatch BHC</b> / <b>DHC</b>).</div>
+<p class="muted" style="margin-top:8px">No bookmark yet? Set it up once: <a href="../bhc/">Bombay HC</a> · <a href="../dhc/">Delhi HC</a> · <a href="../khc/">Karnataka HC</a> · <a href="../sc/">Supreme Court</a>. The one BoardWatch bookmark from the Karnataka HC or Supreme Court page works on all four courts.</p>
 </section>
 
 
-<footer>BoardWatch by Adv. Virendrasinh V. Tapkir · not an official tool of the High Court · always confirm the position in court.<br><a href="../">BoardWatch home</a></footer>
+<footer>BoardWatch by Adv. Virendrasinh V. Tapkir · not an official tool of any court · always confirm the position in court.<br><a href="../">BoardWatch home</a></footer>
 </main>
 
 <script>
@@ -132,6 +134,15 @@ a{color:var(--blue)}
 var RAW='https://raw.githubusercontent.com/virenvtapkir-lgtm/court-board-trackers/live/';
 var KEY='boardwatchApp.v1';
 var BENCH={B:'Bombay',A:'Aurangabad',N:'Nagpur',G:'Goa',K:'Kolhapur'};
+var KBENCH={B:'Bengaluru',D:'Dharwad',K:'Kalaburagi'};
+var COURT={bhc:'Bombay HC',dhc:'Delhi HC',khc:'Karnataka HC',sc:'Supreme Court'};
+var BENCHES={bhc:BENCH,khc:KBENCH};
+// sitting-days key, bench name, court room label and card title of a matter
+function skey(c,b){return c==='bhc'||c==='khc'?c+'-'+b:c}
+function benchOf(w){return BENCHES[w.c]?BENCHES[w.c][w.b]||'':''}
+function roomName(c,r){r=String(r||'');return c==='khc'?'Hall '+r:(c==='sc'&&/^RC/.test(r)?r:'Court '+r)}
+function cardTitle(w){var where=w.court?roomName(w.c,w.court):(w.j?w.j+' J':'Court ?');
+  return COURT[w.c]+(benchOf(w)?' \u00b7 '+benchOf(w):'')+' \u00b7 '+where+(w.c==='khc'&&w.l&&+w.l!==1?' \u00b7 List '+w.l:'')}
 var ua=navigator.userAgent||'';
 var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/.test(ua);
@@ -164,8 +175,10 @@ function hookGo(id,url,name){var a=$(id);
   a.addEventListener('click',function(){if(!isIOS&&navigator.clipboard)navigator.clipboard.writeText(name).catch(function(){})});}
 hookGo('go-bhc','https://bombayhighcourt.gov.in/bhc/displayboard','BoardWatch BHC');
 hookGo('go-dhc','https://delhihighcourt.nic.in/','BoardWatch DHC');
-// long-press shortcuts on the home-screen icon: ?go=bhc / ?go=dhc
-var go=(location.search.match(/[?&]go=(bhc|dhc)\b/)||[])[1];
+hookGo('go-khc','https://judiciary.karnataka.gov.in/display_board_bench.php','BoardWatch');
+hookGo('go-sc','https://cdb.sci.gov.in/','BoardWatch');
+// long-press shortcuts on the home-screen icon: ?go=bhc / dhc / khc / sc
+var go=(location.search.match(/[?&]go=(bhc|dhc|khc|sc)\b/)||[])[1];
 if(go){history.replaceState(null,'',location.pathname);$('go-'+go).click()}
 
 // shared board record
@@ -178,20 +191,23 @@ function getDHC(){var d=ist(),url=RAW+'data/'+d.path+'/dhc.jsonl?t='+Math.floor(
     if(r.status===404)return null;if(!r.ok)throw new Error(r.status);
     return r.text().then(function(t){if(r.status===206)t=t.slice(t.indexOf('\n')+1);var j=lastLine(t);return j||full()})
   }).catch(full).then(function(j){return j?{date:d.date,updated:j.t,rows:j.rows||[]}:{date:null,rows:[]}})}
-function source(c,b){var k=c==='bhc'?'bhc-'+b:'dhc';var now=Date.now();
+function source(c,b){var k=skey(c,b);var now=Date.now();
   if(cache[k]&&now-cache[k].at<60000)return Promise.resolve(cache[k].data);
-  var p=c==='bhc'?getJSON('progress/bhc-'+b+'.json'):getDHC();
+  var p=c==='bhc'?getJSON('progress/bhc-'+b+'.json'):c==='khc'?getJSON('progress/khc-'+b+'.json'):c==='sc'?getJSON('progress/sc.json'):getDHC();
   return p.then(function(d){cache[k]={at:now,data:d};return d})}
 
 // item numbers: Bombay 901+ supplementary, 500s production, else regular; Delhi letter + number
-function grp(c,v){v=String(v).trim().toUpperCase();if(c==='dhc'){var m=v.match(/^([A-Z]*)\s*(\d+)/);return m?{g:m[1],n:+m[2],s:v}:null}
+function grp(c,v){v=String(v).trim().toUpperCase();
+  if(c==='khc'||c==='sc'){var k=parseInt(v.replace(/^[A-Z.\s]{0,6}/,''),10);return k>0?{g:'',n:k,s:String(k)}:null}
+  if(c==='dhc'){var m=v.match(/^([A-Z]*)\s*(\d+)/);return m?{g:m[1],n:+m[2],s:v}:null}
   var n=parseInt(v,10);if(!(n>0))return null;return {g:n>=900?'S':n>=500?'P':'R',n:n,s:String(n)}}
 var GN={S:'the supplementary list',P:'the production board',R:'the regular list',A:'the A list',R_:'the R list'};
 function gname(c,g){if(c==='bhc')return GN[g];return g?('the '+g+' list'):'another list'}
 
 // where a list has got to in its ordinary run: items called again from earlier (kept back, recalled) don't move it back,
 // and a big jump ahead only counts once the board carries on from there (as the tracker does)
-function regPos(seq,g){var reg=null,pend=null;seq.forEach(function(x){var q=grp('bhc',x[1]);if(!q||q.g!==g)return;var n=q.n;
+function regPos(seq,g){return runPos(seq.map(function(x){var q=grp('bhc',x[1]);return q&&q.g===g?q.n:null}))}
+function runPos(nums){var reg=null,pend=null;nums.forEach(function(n){if(!(n>0))return;
   if(pend!=null){if(n>pend)reg=pend;pend=null}
   if(reg==null||(n>reg&&n<=reg+15))reg=n;else if(n>reg)pend=n});return reg}
 function viewBHC(w,d,box){
@@ -236,6 +252,51 @@ function viewDHC(w,d,box){
     t&&box.appendChild(el('div','mine',t))}
   return cls}
 
+var STAGE={O:'orders',A:'admission',H:'hearing'};
+function gapLine(me,pos,cur,what){var gap=me-pos,pre=pos!==cur?'Item '+cur+' is an earlier item called again; the list itself has reached '+pos+'. ':'';
+  if(gap>0)return [pre+'Your item '+me+': '+gap+' to go'+what+'.',gap<=5?'close':''];
+  return [pre+'Your item '+me+': the board has moved past it without showing it. It may have been passed over; check in court.','close']}
+// Karnataka: a court hall goes through its cause lists (List No. 1, 2, ...) one after another
+function viewKHC(w,d,box){
+  var ct=d&&d.courts&&d.courts[w.court];
+  if(!d||d.date!==ist().date||!ct){box.appendChild(el('div','muted',d&&d.date===ist().date?'This court hall is not on today\u2019s board record yet.':'No board record for today yet. It starts when the court\u2019s board is up.'));return 'wait'}
+  var seq=ct.seq||[],last=seq[seq.length-1];
+  if(ct.state==='nosit'){box.appendChild(el('div','now','No sitting'));box.appendChild(el('div','muted','record of '+(d.updated||'?')));return 'done'}
+  if(ct.state==='noses'&&!last){box.appendChild(el('div','now','No session yet'));box.appendChild(el('div','muted','record of '+(d.updated||'?')));return 'wait'}
+  if(!last){box.appendChild(el('div','muted','Nothing called yet.'));return 'wait'}
+  box.appendChild(el('div','now',(ct.state==='noses'?'No session now \u00b7 last ':'')+'List '+last[1]+' \u00b7 item '+last[2]));
+  if(last[3])box.appendChild(el('div','muted',last[3]+(STAGE[last[4]]?' \u00b7 '+STAGE[last[4]]:'')));
+  box.appendChild(el('div','muted','on the board since '+last[0]+' \u00b7 record of '+(d.updated||'?')));
+  var cls='';
+  if(w.item){var me=+grp('khc',w.item).n,l=+(w.l||1),t,
+    called=seq.filter(function(x){return x[1]===l&&x[2]===me});
+    if(last[1]===l&&last[2]===me){t='Your item '+me+' is on now.';cls='on'}
+    else if(called.length){t='Your item '+me+' was on at '+called.map(function(x){return x[0]}).join(', ')+'.';cls='done'}
+    else if(last[1]===l){var rp=runPos(seq.filter(function(x){return x[1]===l}).map(function(x){return x[2]})),pos=rp!=null&&rp>last[2]?rp:last[2],g=gapLine(me,pos,last[2],' on list '+l);t=g[0];cls=g[1]}
+    else if(last[1]<l)t='Your item '+me+' is on list '+l+'; the court is still on list '+last[1]+'.';
+    else{t='The court has moved on to list '+last[1]+' without showing your item '+me+' of list '+l+'. Check in court whether it was passed over.';cls='close'}
+    box.appendChild(el('div','mine',t))}
+  return cls}
+function viewSC(w,d,box){
+  var ct=d&&d.courts&&d.courts[w.court];
+  if(!d||d.date!==ist().date||!ct){box.appendChild(el('div','muted',d&&d.date===ist().date?'This court is not on today\u2019s board record yet.':'No board record for today yet. It starts when the court\u2019s board is up.'));return 'wait'}
+  var seq=ct.seq||[],last=seq[seq.length-1],out=/NOT IN SESSION/i.test(ct.state||'');
+  if(!last){box.appendChild(el('div','now',out?'Not in session':'Nothing called yet'));box.appendChild(el('div','muted','record of '+(d.updated||'?')));return 'wait'}
+  box.appendChild(el('div','now',(out?'Not in session now \u00b7 last ':'')+'Item '+last[1]));
+  box.appendChild(el('div','muted',(last[2]?String(last[2]).toLowerCase()+' \u00b7 ':'')+'on the board since '+last[0]+' \u00b7 record of '+(d.updated||'?')));
+  var cls='';
+  if(w.item){var me=grp('sc',w.item).n,cur=parseInt(last[1],10),t,
+    called=seq.filter(function(x){return parseInt(x[1],10)===me}),st=String(last[2]||'').toUpperCase();
+    if(cur===me&&/PASS/.test(st)&&!/HEAR/.test(st)){t='Your item '+me+' has been passed over. It may be called again later; stay close.';cls='close'}
+    else if(cur===me){t='Your item '+me+' is on now.';cls='on'}
+    else if(called.length){var lc=called[called.length-1];t='Your item '+me+' was on at '+called.map(function(x){return x[0]}).join(', ')+(/PASS/.test(String(lc[2]).toUpperCase())&&!/HEAR/.test(String(lc[2]).toUpperCase())?' (passed over).':'.');cls=/PASS/.test(String(lc[2]).toUpperCase())?'close':'done'}
+    else{var rp=runPos(seq.filter(function(x){return !/MENTION/i.test(x[2]||'')}).map(function(x){return parseInt(x[1],10)})),pos=rp!=null&&rp>cur?rp:cur,g=gapLine(me,pos,cur,'');t=g[0];cls=g[1]}
+    box.appendChild(el('div','mine',t))}
+  (ct.msgs||[]).slice(-2).forEach(function(m){box.appendChild(el('div','msg',m[0]+' \u00b7 '+m[1]))});
+  var cre=new RegExp('\\b(COURT|C)\\s*(NO\\.?)?\\s*'+String(w.court).replace(/^C/,'')+'\\b','i');
+  (d.notify||[]).filter(function(m){return /^RC/.test(w.court)?m.toUpperCase().indexOf(w.court)>=0:cre.test(m)}).slice(-2).forEach(function(m){box.appendChild(el('div','msg',m))});
+  return cls}
+
 // ---------- Phase A: matters from the tracker, phone alerts, calendar ----------
 // Alerts: the phone's push address and today's matters are encrypted to the board record's key and left in a
 // mailbox (ntfy.sh); the board record (GitHub Actions, every 5 minutes) reads it and sends the push.
@@ -255,11 +316,11 @@ function resolveCourt(w,d){if(w.court||!w.j||!d||!d.courts||d.date!==ist().date)
 function importHash(){var m=location.hash.match(/[#&]add=([A-Za-z0-9_-]+)/);if(!m)return;
   history.replaceState(null,'',location.pathname+location.search);
   var p=null;try{p=JSON.parse(new TextDecoder().decode(b64uDec(m[1])))}catch(e){}
-  if(!p||!Array.isArray(p.m)||(p.c!=='bhc'&&p.c!=='dhc')){banner('That link did not have any matters in it.');return}
+  if(!p||!Array.isArray(p.m)||!COURT[p.c]){banner('That link did not have any matters in it.');return}
   var today=ist().date,add=[];
   p.m.slice(0,60).forEach(function(x){var it=String(x.i||'').trim().toUpperCase();if(!grp(p.c,it)||!/^\d{4}-\d\d-\d\d$/.test(x.d||'')||x.d<today)return;
-    add.push({c:p.c,b:p.c==='bhc'?(BENCH[x.b]?x.b:'B'):'',court:String(x.r||'').toUpperCase().slice(0,8),item:it,n:String(x.n||'').slice(0,60),j:String(x.j||'').slice(0,80),d:x.d,t:1})});
-  var key=function(w){return [w.c,w.b,w.court,w.item,w.d||today].join('|')},have={};add.forEach(function(w){have[key(w)]=1});
+    add.push({c:p.c,b:BENCHES[p.c]?(BENCHES[p.c][x.b]?x.b:'B'):'',l:p.c==='khc'?String(parseInt(x.l,10)||1):undefined,court:String(x.r||'').toUpperCase().slice(0,8),item:it,n:String(x.n||'').slice(0,60),j:String(x.j||'').slice(0,80),d:x.d,t:1})});
+  var key=function(w){return [w.c,w.b,w.court,w.l||'',w.item,w.d||today].join('|')},have={};add.forEach(function(w){have[key(w)]=1});
   S.w=S.w.filter(function(w){return !(w.t&&w.c===p.c)&&!have[key(w)]}).concat(add);save();
   banner(add.length?add.length+' matter'+(add.length>1?'s':'')+' from your tracker added.'+(S.al&&S.al.on?' Alerts will follow them.':''):'Your tracker sent no matters with an item number.')}
 function purge(){var today=ist().date,n=S.w.length;S.w=S.w.filter(function(w){return !w.d||w.d>=today});if(S.w.length!==n)save()}
@@ -269,8 +330,9 @@ function startMin(w){return w.c==='bhc'&&w.b==='B'?660:630}
 function utc(d,min){var t=new Date(d+'T00:00:00+05:30').getTime()+min*60000,x=new Date(t);function p(n){return (n<10?'0':'')+n}
   return x.getUTCFullYear()+p(x.getUTCMonth()+1)+p(x.getUTCDate())+'T'+p(x.getUTCHours())+p(x.getUTCMinutes())+'00Z'}
 function calInfo(w){var court=w.court?'Court '+w.court:(w.j?'before '+w.j+' J':'');
-  return {title:'Item '+w.item+(court?' · '+court:'')+' · '+(w.c==='bhc'?'Bombay HC':'Delhi HC'),
-    where:(w.c==='bhc'?(w.b==='B'?'Bombay High Court':'Bombay High Court, '+BENCH[w.b]+' bench'):'Delhi High Court')+(w.court?', Court '+w.court:''),
+  if(w.court)court=roomName(w.c,w.court);
+  return {title:'Item '+w.item+(w.c==='khc'&&w.l&&+w.l!==1?' (list '+w.l+')':'')+(court?' · '+court:'')+' · '+COURT[w.c],
+    where:(w.c==='bhc'?(w.b==='B'?'Bombay High Court':'Bombay High Court, '+BENCH[w.b]+' bench'):w.c==='khc'?'High Court of Karnataka, '+(w.b==='B'?'Bengaluru':KBENCH[w.b]+' bench'):w.c==='sc'?'Supreme Court of India':'Delhi High Court')+(w.court?', '+roomName(w.c,w.court):''),
     text:[w.n,w.j?'Before '+w.j+' J':'','From BoardWatch. Not an official record; confirm with the court.'].filter(Boolean).join('\n'),
     s:utc(w.d,startMin(w)),e:utc(w.d,startMin(w)+60)}}
 function icsOf(w){var c=calInfo(w),e=function(x){return String(x).replace(/[\\;,]/g,function(m){return '\\'+m}).replace(/\n/g,'\\n')};
@@ -285,7 +347,7 @@ function calLink(w){var a=el('a','cal','\uD83D\uDCC5 Add to calendar'),c=calInfo
 // phone alerts
 var pushOK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.crypto&&crypto.subtle;
 if(!S.al)S.al={};
-function alertMatters(){var today=ist().date;return S.w.filter(function(w){return w.item&&(!w.d||w.d===today)}).map(function(w){var o={c:w.c,r:w.court,i:w.item};if(w.c==='bhc')o.b=w.b;if(w.j)o.j=w.j;if(w.n)o.n=w.n;return o})}
+function alertMatters(){var today=ist().date;return S.w.filter(function(w){return w.item&&(!w.d||w.d===today)}).map(function(w){var o={c:w.c,r:w.court,i:w.item};if(w.c==='bhc'||w.c==='khc')o.b=w.b;if(w.c==='khc'&&w.l&&+w.l!==1)o.l=+w.l;if(w.j)o.j=w.j;if(w.n)o.n=w.n;return o})}
 function seal(obj){var sub=crypto.subtle,enc=new TextEncoder(),eph,iv=crypto.getRandomValues(new Uint8Array(12));
   return Promise.all([sub.importKey('raw',b64uDec(PUSH_KEY),{name:'ECDH',namedCurve:'P-256'},false,[]),sub.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits'])]).then(function(r){eph=r[1];
     return sub.deriveBits({name:'ECDH',public:r[0]},eph.privateKey,256)}).then(function(bits){return sub.importKey('raw',bits,'HKDF',false,['deriveKey'])}).then(function(hk){
@@ -330,7 +392,7 @@ function renderAlerts(){var box=$('al'),n=alertMatters().length;box.textContent=
 
 // court sitting days (sitting.json from the board record): say when a watched court is not sitting today
 function renderSit(){var box=$('sit'),today=ist().date;
-  var keys=S.w.filter(function(w){return !w.d||w.d===today}).map(function(w){return w.c==='bhc'?'bhc-'+w.b:'dhc'});
+  var keys=S.w.filter(function(w){return !w.d||w.d===today}).map(function(w){return skey(w.c,w.b)});
   if(!keys.length)keys=['bhc-B','dhc'];
   keys=keys.filter(function(k,i){return keys.indexOf(k)===i});
   getJSON('sitting.json').then(function(d){box.textContent='';if(!d||d.today!==today||!d.courts)return;
@@ -350,15 +412,14 @@ function renderSit(){var box=$('sit'),today=ist().date;
 function render(){
   var root=$('watch');root.textContent='';$('empty').hidden=S.w.length>0;
   S.w.forEach(function(w,i){
-    var card=el('div','w'),top=el('div','t'),box=el('div');card.setAttribute('data-k',w.c==='bhc'?'bhc-'+w.b:'dhc');card.setAttribute('data-cr',String(w.court||'').toUpperCase());
-    var where=w.court?'Court '+w.court:(w.j?w.j+' J':'Court ?');
-    var ttl=el('b',null,(w.c==='bhc'?'Bombay HC \u00b7 '+BENCH[w.b]+' \u00b7 '+where:'Delhi HC \u00b7 '+where));top.appendChild(ttl);
+    var card=el('div','w'),top=el('div','t'),box=el('div');card.setAttribute('data-k',skey(w.c,w.b));card.setAttribute('data-cr',String(w.court||'').toUpperCase());
+    var ttl=el('b',null,cardTitle(w));top.appendChild(ttl);
     var x=el('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Remove');x.addEventListener('click',function(){S.w.splice(i,1);save();render();syncAlerts()});
     top.appendChild(x);card.appendChild(top);if(w.n)card.appendChild(el('div','case',w.n));card.appendChild(box);root.appendChild(card);
     if(w.d&&w.d>ist().date){card.classList.add('later');box.appendChild(el('div','mine','Listed for '+fmtDay(w.d)+', item '+w.item+(w.j?' before '+w.j+' J':'')+'.'));card.appendChild(calLink(w));return}
     if(w.d)card.appendChild(calLink(w));
     box.appendChild(el('div','muted','Loading\u2026'));
-    source(w.c,w.b).then(function(d){if(w.c==='bhc'&&!w.court){resolveCourt(w,d);if(w.court){ttl.textContent='Bombay HC \u00b7 '+BENCH[w.b]+' \u00b7 Court '+w.court;syncAlerts()}}if(!w.court){box.textContent='';box.appendChild(el('div','muted','The court room for this judge is not on today\u2019s board record yet.'));return}box.textContent='';var cls=w.c==='bhc'?viewBHC(w,d,box):viewDHC(w,d,box);if(cls&&cls!=='wait')card.classList.add(cls)})
+    source(w.c,w.b).then(function(d){if(w.c==='bhc'&&!w.court){resolveCourt(w,d);if(w.court){ttl.textContent=cardTitle(w);syncAlerts()}}if(!w.court){box.textContent='';box.appendChild(el('div','muted','The court room for this judge is not on today\u2019s board record yet.'));return}box.textContent='';var cls=w.c==='bhc'?viewBHC(w,d,box):w.c==='khc'?viewKHC(w,d,box):w.c==='sc'?viewSC(w,d,box):viewDHC(w,d,box);if(cls&&cls!=='wait')card.classList.add(cls)})
       .catch(function(){box.textContent='';box.appendChild(el('div','muted',navigator.onLine===false?'You are offline.':'Could not reach the board record. Try Refresh.'))});
   });renderAlerts();renderSit()}
 
@@ -368,6 +429,8 @@ function fillCourts(){var sel=$('court');sel.textContent='';sel.appendChild(el('
   var b=$('bench').value;
   source(addC,b).then(function(d){sel.textContent='';var list=[];
     if(addC==='bhc'){if(d&&d.date===ist().date&&d.courts)Object.keys(d.courts).forEach(function(k){list.push([k,'Court '+k+(d.courts[k].coram?' \u00b7 '+d.courts[k].coram:'')])})}
+    else if(addC==='khc'||addC==='sc'){if(d&&d.date===ist().date&&d.courts)Object.keys(d.courts).forEach(function(k){var st=d.courts[k].state||'';
+      list.push([k,roomName(addC,k)+(st==='nosit'?' \u00b7 no sitting':/NOT IN SESSION/i.test(st)&&!(d.courts[k].seq||[]).length?' \u00b7 not in session':'')])})}
     else (d.rows||[]).forEach(function(r){if(r.cr)list.push([String(r.cr),'Court '+r.cr+(r.judges?' \u00b7 '+r.judges.replace(/HON'BLE (MR\.|MS\.|MRS\.|DR\.)? ?JUSTICE /g,''):'')])});
     list.sort(function(a,b){return (parseInt(a[0].replace(/\D/g,''),10)||999)-(parseInt(b[0].replace(/\D/g,''),10)||999)||a[0].localeCompare(b[0])});
     if(!list.length){$('add-note').textContent='No board record for today yet, so type the court room number instead.';var i=el('option',null,'Type it below');i.value='';sel.appendChild(i);swapToInput();return}
@@ -376,14 +439,20 @@ function fillCourts(){var sel=$('court');sel.textContent='';sel.appendChild(el('
 function swapToInput(){if($('court-in'))return;var i=document.createElement('input');i.id='court-in';i.placeholder='Court room, for example 17A';$('court').classList.add('hide');$('court').parentNode.insertBefore(i,$('court').nextSibling)}
 function unswap(){var i=$('court-in');if(i)i.remove();$('court').classList.remove('hide')}
 document.querySelectorAll('.tabs button').forEach(function(bt){bt.addEventListener('click',function(){addC=bt.getAttribute('data-c');
-  document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-pressed',String(o===bt))});$('bench-w').hidden=addC!=='bhc';fillCourts()})});
+  document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-pressed',String(o===bt))});setBenches();fillCourts()})});
+function setBenches(){var bs=BENCHES[addC],sel=$('bench');$('bench-w').hidden=!bs;$('list-w').hidden=addC!=='khc';if(!bs)return;
+  if(sel.getAttribute('data-c')===addC)return;sel.setAttribute('data-c',addC);sel.textContent='';
+  Object.keys(bs).forEach(function(k){var o=el('option',null,bs[k]);o.value=k;sel.appendChild(o)})}
 $('bench').addEventListener('change',fillCourts);
 $('add-open').addEventListener('click',function(){$('add').classList.remove('hide');fillCourts()});
 $('add-cancel').addEventListener('click',function(){$('add').classList.add('hide')});
 $('add-ok').addEventListener('click',function(){var ci=$('court-in');var court=(ci?ci.value:$('court').value).trim().toUpperCase();
   if(!court){$('add-note').textContent='Pick or type a court room.';return}
   var item=$('item').value.trim();if(item&&!grp(addC,item)){$('add-note').textContent='That item number doesn\u2019t look right.';return}
-  S.w.push({c:addC,b:addC==='bhc'?$('bench').value:'',court:court,item:item});save();$('item').value='';$('add').classList.add('hide');render();syncAlerts()});
+  if(addC==='khc'||addC==='sc')court=court.replace(/^(COURT|HALL|CH)\s*(NO\.?)?\s*/,'');
+  var w={c:addC,b:BENCHES[addC]?$('bench').value:'',court:court,item:item};
+  if(addC==='khc'){var l=parseInt($('list').value,10);if(!(l>0&&l<50)){$('add-note').textContent='Type the cause list number (1 if you are not sure).';return}w.l=String(l)}
+  S.w.push(w);save();$('item').value='';$('add').classList.add('hide');render();syncAlerts()});
 $('refresh').addEventListener('click',function(){cache={};render()});
 
 purge();importHash();
