@@ -191,9 +191,14 @@ function getDHC(){var d=ist(),url=RAW+'data/'+d.path+'/dhc.jsonl?t='+Math.floor(
     if(r.status===404)return null;if(!r.ok)throw new Error(r.status);
     return r.text().then(function(t){if(r.status===206)t=t.slice(t.indexOf('\n')+1);var j=lastLine(t);return j||full()})
   }).catch(full).then(function(j){return j?{date:d.date,updated:j.t,rows:j.rows||[]}:{date:null,rows:[]}})}
+// Delhi: the court's own record of the day (progress/dhc.json), else the last board snapshot
+function getDHCp(){return getJSON('progress/dhc.json').then(function(p){
+  if(!p||p.date!==ist().date||!p.courts)return getDHC();
+  return {date:p.date,updated:p.updated,rows:Object.keys(p.courts).map(function(k){var c=p.courts[k];return {cr:k,item:c.item,case:c.case,judges:c.judges,seq:c.seq||[]}})}
+},function(){return getDHC()})}
 function source(c,b){var k=skey(c,b);var now=Date.now();
   if(cache[k]&&now-cache[k].at<60000)return Promise.resolve(cache[k].data);
-  var p=c==='bhc'?getJSON('progress/bhc-'+b+'.json'):c==='khc'?getJSON('progress/khc-'+b+'.json'):c==='sc'?getJSON('progress/sc.json'):getDHC();
+  var p=c==='bhc'?getJSON('progress/bhc-'+b+'.json'):c==='khc'?getJSON('progress/khc-'+b+'.json'):c==='sc'?getJSON('progress/sc.json'):getDHCp();
   return p.then(function(d){cache[k]={at:now,data:d};return d})}
 
 // item numbers: Bombay 901+ supplementary, 500s production, else regular; Delhi letter + number
@@ -244,10 +249,18 @@ function viewDHC(w,d,box){
   if(r.case)box.appendChild(el('div','muted',r.case));
   box.appendChild(el('div','muted','record of '+d.updated));
   var cls='';
-  if(w.item){var me=grp('dhc',w.item),cur=grp('dhc',it),t;
+  if(w.item){var me=grp('dhc',w.item),cur=grp('dhc',it),t,K=function(v){return String(v||'').toUpperCase().replace(/\s+/g,'')},
+    seq=r.seq,mine=(seq||[]).filter(function(x){return K(x[1])===K(me&&me.s)}),lm=mine[mine.length-1];
     if(!me)t='';
     else if(cur&&cur.g===me.g&&cur.n===me.n){t='Your item '+me.s+' is on now.';cls='on'}
-    else if(cur&&cur.g===me.g){var gap=me.n-cur.n;if(gap>0){t='Your item '+me.s+': '+gap+' to go on the '+(me.g||'')+' list (courts in Delhi often go out of order).';if(gap<=5)cls='close'}else{t='Your item '+me.s+': the board is past it. It may have been passed over; check in court.';cls='close'}}
+    else if(lm&&lm[2]==='P'){t='Your item '+me.s+' was passed over at '+lm[0]+'. Delhi courts usually call passed-over items after lunch or once the supplementary list is done.';cls='close'}
+    else if(lm){t='Your item '+me.s+' was taken up at '+lm[0]+'.';cls='done'}
+    else if(cur&&cur.g===me.g){
+      if(me.n>cur.n){var over={},gap=1;(seq||[]).forEach(function(x){var g=grp('dhc',x[1]);if(g&&g.g===me.g&&x[2]!=='P')over[g.n]=1});
+        for(var i=cur.n+1;i<me.n;i++)if(!over[i])gap++;
+        t='Your item '+me.s+': '+gap+' to go on the '+(me.g||'')+' list (courts in Delhi often go out of order).';if(gap<=5)cls='close'}
+      else if(seq)t='The court is on later items first (in Delhi the supplementary list usually comes before the advance list). Your item '+me.s+' has not been on the board yet.';
+      else t='The board is on later items. Delhi courts often take the supplementary list first, so your item '+me.s+' may still come; it may also have been taken up or passed over already. Check in court.'}
     else t='Your item '+me.s+' is on '+gname('dhc',me.g)+'; the court is on '+gname('dhc',cur?cur.g:'')+' now.';
     t&&box.appendChild(el('div','mine',t))}
   return cls}
